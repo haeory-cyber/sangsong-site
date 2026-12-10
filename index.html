@@ -44,7 +44,7 @@
   "checkinTime": "15:00",
   "checkoutTime": "11:00",
   "petsAllowed": false,
-  "priceRange": "1박 200,000원~300,000원"
+  "priceRange": "1박 150,000원~200,000원, 한 달 2,500,000원"
 }
 </script>
 
@@ -159,6 +159,7 @@ section[id]{scroll-margin-top:64px}
 .capacity{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .capacity div{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
 .capacity dt{font-size:13px;color:var(--stone)}
+.rates{list-style:none;padding:0;margin:4px 0 12px}.rates li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:17px}.rates li span{opacity:.8}
 .capacity dd{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
 .capacity dd small{font-size:13px;font-weight:500;color:var(--stone)}
 @media (min-width:768px){.floors{grid-template-columns:1fr 1fr;gap:20px}.capacity{grid-template-columns:repeat(4,1fr)}}
@@ -454,8 +455,12 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <div class="info-grid">
         <div class="card span2">
           <h3>요금</h3>
-          <p class="big">1박 200,000원 ~ 300,000원</p>
-          <p>시기에 따라 다릅니다. 최소 2박부터 예약할 수 있고, 날짜별 요금은 네이버 예약에서 확인하세요. 기준 4인을 넘으면 1인 15,000원이 더해집니다.</p>
+          <ul class="rates">
+            <li><span>5박까지</span><b>1박 200,000원</b></li>
+            <li><span>10~20박</span><b>1박 150,000원</b></li>
+            <li><span>한 달 살기</span><b>2,500,000원</b></li>
+          </ul>
+          <p>1주일 넘게 머무르시면 전기·가스 요금은 따로 냅니다. 성수기에는 일부 날짜 요금이 다를 수 있으니 날짜별 요금은 네이버 예약에서 확인하세요. 최소 2박부터 예약할 수 있고, 기준 4인을 넘으면 1인 15,000원이 더해집니다.</p>
         </div>
         <div class="card">
           <h3>입실 · 퇴실</h3>
@@ -620,7 +625,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <p class="p"><b>1박 200,000원~</b>최소 2박 · 기준 4인</p>
+  <p class="p"><b>1박 150,000원~</b>한 달 살기 250만 원</p>
   <a class="btn btn-book" href="https://m.booking.naver.com/booking/3/bizes/1431474/items/6817346?theme=place&amp;tab=book&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" tabindex="-1" data-book>예약하기</a>
 </div>
 
