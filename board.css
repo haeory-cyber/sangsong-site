@@ -1,0 +1,77 @@
+/* 상송하우스 — 손님 사진 게시판 · 방명록 · 예약 신청 (index.html·en/index.html 공용)
+   기존 index.html 의 색·글꼴 변수(--grass, --line, --font …)를 그대로 쓴다. */
+
+.board-sec{background:var(--white)}
+.board-sec.alt{background:var(--paper)}
+
+/* ---------- 손님 사진 격자 ---------- */
+.pgrid{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:768px){.pgrid{grid-template-columns:repeat(4,1fr);gap:8px}}
+.pgrid button{all:unset;cursor:zoom-in;position:relative;display:block;aspect-ratio:1/1;overflow:hidden;border-radius:8px;background:var(--line)}
+.pgrid button img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.pgrid button:hover img{transform:scale(1.04)}
+.pgrid button:focus-visible{outline:2px solid var(--grass);outline-offset:2px}
+.pgrid .who{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;line-height:1.3;color:#fff;background:linear-gradient(180deg,transparent,rgba(20,22,21,.7));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.b-empty{margin-top:24px;padding:28px 22px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--stone);text-align:center;font-size:15px}
+.b-more{margin-top:20px;text-align:center}
+.b-more .btn[hidden]{display:none}
+
+/* ---------- 쓰기 칸 (사진·방명록·예약 공용) ---------- */
+.bform{margin-top:32px;padding:24px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);display:grid;gap:16px}
+.board-sec:not(.alt) .bform{background:var(--paper)}
+.bform h3{font-size:18px;letter-spacing:-.01em}
+.bform .row{display:grid;gap:16px}
+@media (min-width:768px){.bform{padding:28px 30px}.bform .row.two{grid-template-columns:1fr 1fr}.bform .row.three{grid-template-columns:1fr 1fr 1fr}}
+.fld{display:grid;gap:6px;min-width:0}
+.fld>span{font-size:14px;font-weight:600;color:var(--basalt-2)}
+.fld>span em{font-style:normal;color:var(--grass-dk)}
+.fld input,.fld textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cfcac0;border-radius:10px;background:#fff;color:var(--basalt);font:16px/1.5 var(--font)}
+.fld textarea{min-height:150px;resize:vertical}
+.fld input[type=file]{padding:10px;cursor:pointer}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--grass);outline-offset:1px;border-color:var(--grass)}
+.fld .hint{font-size:13px;color:var(--stone)}
+.b-count{justify-self:end;font-size:13px;color:var(--stone);font-variant-numeric:tabular-nums}
+.b-note{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--basalt-2);background:var(--grass-lt);border-radius:10px;padding:12px 14px}
+.b-note svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--grass-dk)}
+.b-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.b-act .btn[disabled]{opacity:.55;cursor:progress}
+.b-msg{font-size:14px;min-height:1.4em}
+.b-msg.err{color:#a3361f}
+.b-msg.ok{color:var(--grass-dk)}
+.b-prog{width:100%;height:8px;border-radius:999px;overflow:hidden;appearance:none;-webkit-appearance:none;border:0;background:var(--line)}
+.b-prog::-webkit-progress-bar{background:var(--line)}
+.b-prog::-webkit-progress-value{background:var(--grass)}
+.b-prog::-moz-progress-bar{background:var(--grass)}
+.b-prog[hidden]{display:none}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+
+/* ---------- 방명록 ---------- */
+.gb-list{margin-top:32px;display:grid;gap:12px}
+@media (min-width:900px){.gb-list{grid-template-columns:1fr 1fr}}
+.gb-card{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.gb-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.gb-card b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.gb-card time{flex:none;font-size:13px;color:var(--stone);font-variant-numeric:tabular-nums}
+.gb-card p{margin-top:8px;font-size:15px;line-height:1.75;color:var(--basalt-2);white-space:pre-line;overflow-wrap:anywhere}
+
+/* ---------- 예약 신청 · 환불 규정 ---------- */
+.book-flow{margin-top:28px;padding:0;list-style:none;display:grid;gap:12px}
+.book-flow li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--white);font-size:15px}
+.book-flow li b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grass);color:#fff;font-size:14px}
+@media (min-width:900px){.book-flow{grid-template-columns:repeat(3,1fr)}}
+.refund{margin-top:32px;padding:24px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.refund h3{font-size:18px}
+.refund h4{margin:18px 0 6px;font-size:15px;color:var(--grass-dk)}
+.refund ul{display:grid;gap:4px}
+.refund li{font-size:15px;color:var(--basalt-2)}
+.refund li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--stone);margin:0 10px 3px 0;vertical-align:middle}
+.refund table{margin-top:4px;width:100%;border-collapse:collapse;font-size:15px}
+.refund th,.refund td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.refund td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.refund .ex{margin-top:14px;font-size:14px;color:var(--stone)}
+
+/* ---------- 메뉴: 손님 사진·방명록 링크는 자리가 넉넉한 1200px 부터만 보인다 ----------
+   (900~1199px 에서 링크 9~10개가 줄바꿈·오른쪽 버튼 밖으로 밀림 실측 26-12-11. 그 폭에선 빼고 기존 메뉴 모양은 그대로) */
+.top .brand,.top nav a{white-space:nowrap}
+@media (min-width:900px) and (max-width:1199px){.top nav a[href="#photos"],.top nav a[href="#guestbook"]{display:none}}

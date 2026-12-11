@@ -28,6 +28,7 @@
 <link rel="preload" as="image" href="images/garden-deck.jpg" media="(min-width:768px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/board.css?v=20261211">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <script type="application/ld+json">
@@ -316,6 +317,8 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <a href="#reviews">손님 평</a>
       <a href="#location">오시는 길</a>
       <a href="#nearby">할 거리</a>
+      <a href="#photos">손님 사진</a>
+      <a href="#guestbook">방명록</a>
     </nav>
     <div class="top-r">
       <a class="lang" href="/en/" lang="en" hreflang="en">English</a>
@@ -517,6 +520,52 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
     </div>
   </section>
 
+  <!-- BOOK (예약 신청 · 환불 규정) — board.js 의 BOOKING_OPEN=true 일 때만 보인다 -->
+  <section class="sec board-sec alt" id="book" hidden data-pay="off" aria-labelledby="bk-t">
+    <div class="wrap">
+      <p class="eyebrow">예약 신청</p>
+      <h2 id="bk-t">홈페이지에서 바로 신청하기</h2>
+      <p class="lead">날짜와 인원을 남겨 주시면 주인이 확인하고 결제 문자를 보내 드립니다.</p>
+      <ol class="book-flow">
+        <li><b>1</b><span>날짜·인원·연락처로 신청합니다.</span></li>
+        <li><b>2</b><span>주인이 날짜를 확인하고 금액을 정해 <strong>페이앱 결제 문자</strong>를 보냅니다.</span></li>
+        <li><b>3</b><span>문자에서 예약금(30%)을 카드로 내면 예약이 확정됩니다. 잔금은 입실하는 날 냅니다.</span></li>
+      </ol>
+      <form class="bform" id="bkForm" novalidate>
+        <h3>예약 신청</h3>
+        <div class="row three">
+          <label class="fld"><span>입실일 <em>*</em></span><input name="checkin" type="date" required></label>
+          <label class="fld"><span>퇴실일 <em>*</em></span><input name="checkout" type="date" required></label>
+          <label class="fld"><span>인원 <em>*</em></span><input name="guests" type="number" min="1" max="10" value="2" inputmode="numeric" required></label>
+        </div>
+        <div class="row two">
+          <label class="fld"><span>이름 <em>*</em></span><input name="name" type="text" maxlength="20" autocomplete="name" required></label>
+          <label class="fld"><span>휴대폰 <em>*</em></span><input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="01012345678" required></label>
+        </div>
+        <label class="fld"><span>남길 말</span><textarea name="memo" maxlength="500" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>최소 2박부터 신청할 수 있습니다. 신청만으로는 예약이 확정되지 않습니다.</span></p>
+        <div class="b-act"><button class="btn btn-book" type="submit">신청하기</button><p class="b-msg" id="bkMsg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="refund">
+        <h3>예약금 · 취소 환불 규정</h3>
+        <h4>예약금과 잔금</h4>
+        <ul>
+          <li>예약할 때 숙박 요금의 30%를 예약금으로 카드 결제합니다.</li>
+          <li>나머지 70%(잔금)는 입실하는 날 냅니다.</li>
+        </ul>
+        <h4>취소하면 (입실일 기준)</h4>
+        <table>
+          <tr><th scope="row">60일 전까지 취소</th><td>예약금 100% 환불</td></tr>
+          <tr><th scope="row">59일 전 ~ 30일 전 취소</th><td>예약금 50% 환불</td></tr>
+          <tr><th scope="row">29일 전부터</th><td>환불 없음</td></tr>
+        </table>
+        <p class="ex">예) 1박 20만 원 × 2박 = 40만 원 → 예약금 12만 원, 잔금 28만 원. 입실 45일 전 취소 → 6만 원 돌려받음 / 입실 20일 전 취소 → 돌려받지 못함.</p>
+        <p class="ex">네이버 예약·에어비앤비 등 다른 곳으로 한 예약은 그곳에 적힌 규정을 따릅니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CALENDAR -->
   <section class="sec" id="calendar" aria-labelledby="cal-t">
     <div class="wrap">
@@ -668,6 +717,49 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
     </div>
   </section>
 
+  <!-- GUEST PHOTOS (손님이 올리는 사진 게시판) -->
+  <section class="sec board-sec alt" id="photos" aria-labelledby="ph-t">
+    <div class="wrap">
+      <p class="eyebrow">손님 사진</p>
+      <h2 id="ph-t">머문 날의 사진을 나눠 주세요</h2>
+      <p class="lead muted">손님들이 직접 올린 사진입니다. 누르면 크게 볼 수 있습니다.</p>
+      <div class="pgrid" id="pGrid" aria-live="polite"></div>
+      <p class="b-empty" id="pEmpty" hidden>아직 올라온 사진이 없습니다. 머문 날의 사진을 첫 번째로 남겨 주세요.</p>
+      <p class="b-more"><button class="btn btn-line" type="button" id="pMore" hidden>더 보기</button></p>
+      <form class="bform" id="pForm" novalidate>
+        <h3>사진 올리기</h3>
+        <div class="row two">
+          <label class="fld"><span>이름 <em>*</em></span><input name="name" type="text" maxlength="20" autocomplete="nickname" required></label>
+          <label class="fld"><span>사진 <em>*</em> <small class="hint">한 번에 5장까지</small></span><input name="file" type="file" accept="image/*" multiple required></label>
+        </div>
+        <label class="fld"><span>한 줄 설명</span><input name="caption" type="text" maxlength="200"></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>다른 손님 얼굴이 나온 사진은 그분 동의를 받고 올려 주세요. 주인이 보고 내릴 수 있습니다. 사진은 올리기 전에 크기를 줄이고 촬영 위치 정보를 지웁니다.</span></p>
+        <progress class="b-prog" id="pProg" value="0" max="1" hidden></progress>
+        <div class="b-act"><button class="btn btn-book" type="submit">올리기</button><p class="b-msg" id="pMsg" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- GUESTBOOK -->
+  <section class="sec board-sec" id="guestbook" aria-labelledby="gb-t">
+    <div class="wrap">
+      <p class="eyebrow">방명록</p>
+      <h2 id="gb-t">한 줄 남기고 가세요</h2>
+      <form class="bform" id="gbForm" novalidate>
+        <label class="fld"><span>이름 <em>*</em></span><input name="name" type="text" maxlength="20" autocomplete="nickname" required></label>
+        <label class="fld"><span>글 <em>*</em></span><textarea name="body" maxlength="500" rows="5" required></textarea></label>
+        <p class="b-count" id="gbCount" aria-live="polite"></p>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>전화번호 같은 개인정보는 적지 마세요.</span></p>
+        <div class="b-act"><button class="btn btn-book" type="submit">남기기</button><p class="b-msg" id="gbMsg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="gb-list" id="gbList"></div>
+      <p class="b-empty" id="gbEmpty" hidden>아직 남긴 글이 없습니다. 첫 글을 남겨 주세요.</p>
+      <p class="b-more"><button class="btn btn-line" type="button" id="gbMore" hidden>더 보기</button></p>
+    </div>
+  </section>
+
   <!-- NOTICE -->
   <section class="sec notice" id="notice" aria-labelledby="nt-t">
     <div class="wrap">
@@ -721,6 +813,14 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <span class="cnt" id="lbCnt"></span>
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="pv" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="nx" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button class="x" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+
+<div class="lb" id="plb" role="dialog" aria-modal="true" aria-label="손님 사진 크게 보기">
+  <span class="cnt" id="plbCnt"></span>
+  <figure><img id="plbImg" alt=""><figcaption id="plbCap"></figcaption></figure>
   <button class="pv" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
   <button class="nx" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   <button class="x" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -783,5 +883,6 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
   lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?i+1:i-1);sx=null});
 })();
 </script>
+<script src="/board.js?v=20261211" defer></script>
 </body>
 </html>

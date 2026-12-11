@@ -29,6 +29,7 @@
 <link rel="preload" as="image" href="/images/garden-deck.jpg" media="(min-width:768px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/board.css?v=20261211">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <script type="application/ld+json">
@@ -318,6 +319,8 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <a href="#reviews">Reviews</a>
       <a href="#location">Location</a>
       <a href="#nearby">Nearby</a>
+      <a href="#photos">Guest photos</a>
+      <a href="#guestbook">Guestbook</a>
     </nav>
     <div class="top-r">
       <a class="lang" href="/" lang="ko" hreflang="ko">한국어</a>
@@ -519,6 +522,52 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
     </div>
   </section>
 
+  <!-- BOOK (booking request · refund policy) — shown only when BOOKING_OPEN=true in board.js -->
+  <section class="sec board-sec alt" id="book" hidden data-pay="off" aria-labelledby="bk-t">
+    <div class="wrap">
+      <p class="eyebrow">Booking request</p>
+      <h2 id="bk-t">Request a stay here</h2>
+      <p class="lead">Leave your dates and number of guests. The host will check and send you a payment text message.</p>
+      <ol class="book-flow">
+        <li><b>1</b><span>Send a request with your dates, number of guests and phone number.</span></li>
+        <li><b>2</b><span>The host checks the dates, sets the price and sends you a <strong>PayApp payment text message</strong>.</span></li>
+        <li><b>3</b><span>Pay the deposit (30%) by card from that message to confirm. The balance is paid on check-in day.</span></li>
+      </ol>
+      <form class="bform" id="bkForm" novalidate>
+        <h3>Booking request</h3>
+        <div class="row three">
+          <label class="fld"><span>Check-in <em>*</em></span><input name="checkin" type="date" required></label>
+          <label class="fld"><span>Check-out <em>*</em></span><input name="checkout" type="date" required></label>
+          <label class="fld"><span>Guests <em>*</em></span><input name="guests" type="number" min="1" max="10" value="2" inputmode="numeric" required></label>
+        </div>
+        <div class="row two">
+          <label class="fld"><span>Name <em>*</em></span><input name="name" type="text" maxlength="20" autocomplete="name" required></label>
+          <label class="fld"><span>Mobile phone <em>*</em></span><input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="01012345678" required></label>
+        </div>
+        <label class="fld"><span>Message</span><textarea name="memo" maxlength="500" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Minimum stay is 2 nights. A request alone does not confirm your booking.</span></p>
+        <div class="b-act"><button class="btn btn-book" type="submit">Send request</button><p class="b-msg" id="bkMsg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="refund">
+        <h3>Deposit &amp; cancellation policy</h3>
+        <h4>Deposit and balance</h4>
+        <ul>
+          <li>When you book, 30% of the stay is paid by card as a deposit.</li>
+          <li>The remaining 70% (balance) is paid on check-in day.</li>
+        </ul>
+        <h4>If you cancel (counted from check-in day)</h4>
+        <table>
+          <tr><th scope="row">60 or more days before</th><td>100% of deposit refunded</td></tr>
+          <tr><th scope="row">59 to 30 days before</th><td>50% of deposit refunded</td></tr>
+          <tr><th scope="row">29 days before or later</th><td>No refund</td></tr>
+        </table>
+        <p class="ex">Example: ₩200,000 × 2 nights = ₩400,000 → deposit ₩120,000, balance ₩280,000. Cancel 45 days before → ₩60,000 back / cancel 20 days before → no refund.</p>
+        <p class="ex">Bookings made elsewhere (Naver Booking, Airbnb, etc.) follow the policy shown there.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CALENDAR -->
   <section class="sec" id="calendar" aria-labelledby="cal-t">
     <div class="wrap">
@@ -672,6 +721,49 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
     </div>
   </section>
 
+  <!-- GUEST PHOTOS -->
+  <section class="sec board-sec alt" id="photos" aria-labelledby="ph-t">
+    <div class="wrap">
+      <p class="eyebrow">Guest photos</p>
+      <h2 id="ph-t">Share a photo from your stay</h2>
+      <p class="lead muted">Photos posted by our guests. Tap a photo to see it larger.</p>
+      <div class="pgrid" id="pGrid" aria-live="polite"></div>
+      <p class="b-empty" id="pEmpty" hidden>No guest photos yet. Be the first to share one from your stay.</p>
+      <p class="b-more"><button class="btn btn-line" type="button" id="pMore" hidden>Show more</button></p>
+      <form class="bform" id="pForm" novalidate>
+        <h3>Upload photos</h3>
+        <div class="row two">
+          <label class="fld"><span>Name <em>*</em></span><input name="name" type="text" maxlength="20" autocomplete="nickname" required></label>
+          <label class="fld"><span>Photos <em>*</em> <small class="hint">up to 5 at a time</small></span><input name="file" type="file" accept="image/*" multiple required></label>
+        </div>
+        <label class="fld"><span>Caption</span><input name="caption" type="text" maxlength="200"></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>If other guests appear in your photo, please ask them first. The host may take photos down. Photos are resized and location data is removed before upload.</span></p>
+        <progress class="b-prog" id="pProg" value="0" max="1" hidden></progress>
+        <div class="b-act"><button class="btn btn-book" type="submit">Upload</button><p class="b-msg" id="pMsg" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- GUESTBOOK -->
+  <section class="sec board-sec" id="guestbook" aria-labelledby="gb-t">
+    <div class="wrap">
+      <p class="eyebrow">Guestbook</p>
+      <h2 id="gb-t">Leave us a note</h2>
+      <form class="bform" id="gbForm" novalidate>
+        <label class="fld"><span>Name <em>*</em></span><input name="name" type="text" maxlength="20" autocomplete="nickname" required></label>
+        <label class="fld"><span>Message <em>*</em></span><textarea name="body" maxlength="500" rows="5" required></textarea></label>
+        <p class="b-count" id="gbCount" aria-live="polite"></p>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Please don’t include personal details such as phone numbers.</span></p>
+        <div class="b-act"><button class="btn btn-book" type="submit">Post</button><p class="b-msg" id="gbMsg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="gb-list" id="gbList"></div>
+      <p class="b-empty" id="gbEmpty" hidden>No entries yet. Be the first to leave a note.</p>
+      <p class="b-more"><button class="btn btn-line" type="button" id="gbMore" hidden>Show more</button></p>
+    </div>
+  </section>
+
   <!-- NOTICE -->
   <section class="sec notice" id="notice" aria-labelledby="nt-t">
     <div class="wrap">
@@ -729,6 +821,14 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
   <button class="nx" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
+<div class="lb" id="plb" role="dialog" aria-modal="true" aria-label="Guest photo viewer">
+  <span class="cnt" id="plbCnt"></span>
+  <figure><img id="plbImg" alt=""><figcaption id="plbCap"></figcaption></figure>
+  <button class="pv" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="nx" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+
 <script>
 (function(){
   // header + sticky bar
@@ -786,5 +886,6 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
   lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?i+1:i-1);sx=null});
 })();
 </script>
+<script src="/board.js?v=20261211" defer></script>
 </body>
 </html>
