@@ -1,6 +1,6 @@
 // 상송하우스 — 손님 사진 게시판 · 방명록 · 예약 신청 (index.html·en/index.html 공용)
 // 🔴 예약 신청은 페이앱 심사 통과 뒤 지미가 아래 한 줄을 true 로 바꿔 배포한다.
-const BOOKING_OPEN=false;
+const BOOKING_OPEN=true;
 
 (function(){
   'use strict';
