@@ -229,6 +229,21 @@ section[id]{scroll-margin-top:64px}
 .near{display:grid;gap:10px}
 .near li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .near li span:last-child{color:var(--stone);white-space:nowrap}
+.pick{margin-top:28px;padding:24px 22px;border-radius:var(--radius);background:var(--grass-lt);border:1px solid #d3dcc6}
+.pick .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--grass);border-radius:999px;padding:4px 10px}
+.pick h3{margin-top:12px;font-size:22px;letter-spacing:-.02em;line-height:1.35}
+.pick p{margin-top:8px;font-size:15px;color:var(--basalt-2)}
+.pick .meta{margin-top:10px;font-size:14px;color:var(--grass-dk);font-weight:600}
+.ngrid{margin-top:28px;display:grid;gap:18px}
+.ngroup{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.ngroup h3{font-size:16px;letter-spacing:-.01em}
+.ngroup h3 small{font-weight:500;color:var(--stone);font-size:13px;margin-left:6px}
+.ngroup ul{margin-top:10px;display:grid;gap:10px}
+.ngroup li{font-size:15px;line-height:1.55}
+.ngroup li b{display:block;font-weight:600}
+.ngroup li span{color:var(--stone);font-size:14px}
+.ntip{margin-top:20px;font-size:14px;color:var(--stone)}
+@media (min-width:900px){.ngrid{grid-template-columns:1fr 1fr}}
 .loc-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
 .loc-photo img{width:100%;height:100%;object-fit:cover}
 @media (min-width:900px){.loc{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
@@ -300,6 +315,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <a href="#calendar">Availability</a>
       <a href="#reviews">Reviews</a>
       <a href="#location">Location</a>
+      <a href="#nearby">Nearby</a>
     </nav>
     <div class="top-r">
       <a class="lang" href="/" lang="ko" hreflang="ko">한국어</a>
@@ -594,6 +610,62 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <div class="loc-photo">
         <img src="/images/exterior-street.jpg" alt="Village lane and stone walls leading to Sangsong House" width="1600" height="1200" loading="lazy">
       </div>
+    </div>
+  </section>
+
+  <!-- NEARBY (host picks, 26-12-11) -->
+  <section class="sec" id="nearby" aria-labelledby="nb-t">
+    <div class="wrap">
+      <p class="eyebrow">Nearby</p>
+      <h2 id="nb-t">Our host picks</h2>
+      <p class="lead">Times are approximate driving times from the house.</p>
+      <div class="pick">
+        <span class="tag">Host pick</span>
+        <h3>The Path of Peace — Geumneung seaside walk</h3>
+        <p>Our hosts walked this shore one night with their neighbors and named it “the Path of Peace.” It runs along the sea in Geumneung-ri, from the Baeryeong beacon site (Baeryeong-yeondae) to the front of Ilsung Jeju Beach Condo. Take a slow walk after dinner.</p>
+        <p class="meta">About 10 min by car · Part of Jeju Olle Trail 14</p>
+      </div>
+      <div class="ngrid">
+        <div class="ngroup">
+          <h3>Around the village <small>Myeongwol-ri · about 5 min</small></h3>
+          <ul>
+            <li><b>Myeongwol hackberry grove</b><span>About 100 hackberry trees over 500 years old line the stream. A Jeju heritage site and a lovely morning walk.</span></li>
+            <li><b>Myeongwol School Cafe</b><span>A café in a former elementary school, right next to the grove.</span></li>
+            <li><b>Myeongwol Fortress</b><span>Climb the restored south gate for a view over Hallim. Free entry.</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>Beaches <small>about 10 min</small></h3>
+          <ul>
+            <li><b>Hyeopjae &amp; Geumneung Beach</b><span>Beaches facing Biyangdo island. Geumneung is a little quieter.</span></li>
+            <li><b>Hallim Park</b><span>Botanical garden and lava caves across from Hyeopjae.</span></li>
+            <li><b>Biyangdo island</b><span>15 min by ferry from Hallim Port. Ferries are often cancelled for weather, so call the ferry office that morning.</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>Markets <small>about 10 min</small></h3>
+          <ul>
+            <li><b>Hallim Traditional Market</b><span>Open on days ending in 4 or 9.</span></li>
+            <li><b>Hallim Nonghyup Hanaro Mart</b><span>Groceries for your barbecue. Book the charcoal grill in advance (₩30,000).</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>Oreum &amp; ranch <small>15–25 min</small></h3>
+          <ul>
+            <li><b>Geumoreum</b><span>A volcanic cone with a small wetland in its crater, and sunset views toward Biyangdo.</span></li>
+            <li><b>St. Isidore Ranch &amp; Jeongmul Oreum</b><span>See the ranch's old arched building, then walk the oreum next door.</span></li>
+            <li><b>Saebyeol Oreum</b><span>Covered in silver grass from autumn into winter.</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>West coast <small>about 10–15 min</small></h3>
+          <ul>
+            <li><b>Wollyeong-ri wild cactus colony</b><span>Wild cacti growing on the seaside rocks.</span></li>
+            <li><b>Panpo Port</b><span>A small harbor known for its clear water.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="ntip">Winter sea winds are strong: try the oreum and ranch in the morning, the beaches in the afternoon and at sunset. Please check opening hours and ferry times on the day.</p>
     </div>
   </section>
 

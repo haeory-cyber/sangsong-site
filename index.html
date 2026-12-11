@@ -227,6 +227,21 @@ section[id]{scroll-margin-top:64px}
 .near{display:grid;gap:10px}
 .near li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .near li span:last-child{color:var(--stone);white-space:nowrap}
+.pick{margin-top:28px;padding:24px 22px;border-radius:var(--radius);background:var(--grass-lt);border:1px solid #d3dcc6}
+.pick .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--grass);border-radius:999px;padding:4px 10px}
+.pick h3{margin-top:12px;font-size:22px;letter-spacing:-.02em;line-height:1.35}
+.pick p{margin-top:8px;font-size:15px;color:var(--basalt-2)}
+.pick .meta{margin-top:10px;font-size:14px;color:var(--grass-dk);font-weight:600}
+.ngrid{margin-top:28px;display:grid;gap:18px}
+.ngroup{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.ngroup h3{font-size:16px;letter-spacing:-.01em}
+.ngroup h3 small{font-weight:500;color:var(--stone);font-size:13px;margin-left:6px}
+.ngroup ul{margin-top:10px;display:grid;gap:10px}
+.ngroup li{font-size:15px;line-height:1.55}
+.ngroup li b{display:block;font-weight:600}
+.ngroup li span{color:var(--stone);font-size:14px}
+.ntip{margin-top:20px;font-size:14px;color:var(--stone)}
+@media (min-width:900px){.ngrid{grid-template-columns:1fr 1fr}}
 .loc-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
 .loc-photo img{width:100%;height:100%;object-fit:cover}
 @media (min-width:900px){.loc{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
@@ -298,6 +313,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <a href="#calendar">예약 현황</a>
       <a href="#reviews">손님 평</a>
       <a href="#location">오시는 길</a>
+      <a href="#nearby">할 거리</a>
     </nav>
     <div class="top-r">
       <a class="lang" href="/en/" lang="en" hreflang="en">English</a>
@@ -590,6 +606,62 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <div class="loc-photo">
         <img src="images/exterior-street.jpg" alt="상송하우스로 들어가는 마을 길과 돌담" width="1600" height="1200" loading="lazy">
       </div>
+    </div>
+  </section>
+
+  <!-- NEARBY (호스트픽, 26-12-11) -->
+  <section class="sec" id="nearby" aria-labelledby="nb-t">
+    <div class="wrap">
+      <p class="eyebrow">주변 할 거리</p>
+      <h2 id="nb-t">주인 부부가 골라 둔 곳</h2>
+      <p class="lead">시간은 숙소에서 차로 걸리는 대략의 시간입니다.</p>
+      <div class="pick">
+        <span class="tag">호스트 추천</span>
+        <h3>평온의 길 — 금능 바닷길</h3>
+        <p>주인 부부가 이웃들과 밤바다를 걷다가 「평온의 길」이라고 이름 붙인 길입니다. 금능리 배령연대에서 일성제주비치콘도 앞까지 이어지는 바닷가입니다. 저녁을 먹고 천천히 걸어 보세요.</p>
+        <p class="meta">차로 약 10분 · 올레 14코스가 지나는 길</p>
+      </div>
+      <div class="ngrid">
+        <div class="ngroup">
+          <h3>동네 한 바퀴 <small>명월리 · 차로 약 5분</small></h3>
+          <ul>
+            <li><b>명월 팽나무군락</b><span>개울을 따라 500년 넘은 팽나무가 100여 그루 서 있습니다. 제주도 기념물입니다. 아침 산책으로 좋습니다.</span></li>
+            <li><b>명월국민학교</b><span>문 닫은 학교를 고친 카페입니다. 팽나무군락 바로 옆입니다.</span></li>
+            <li><b>명월성지</b><span>복원한 남문 망루에 오르면 한림읍이 한눈에 보입니다. 입장료는 없습니다.</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>바다 <small>차로 약 10분</small></h3>
+          <ul>
+            <li><b>협재 · 금능해수욕장</b><span>바다 건너 비양도가 보이는 해변입니다. 금능 쪽이 조금 더 조용합니다.</span></li>
+            <li><b>한림공원</b><span>협재 바로 앞에 있는 식물원·동굴 공원입니다.</span></li>
+            <li><b>비양도</b><span>한림항에서 배로 15분 걸립니다. 날씨 때문에 배가 자주 쉬니 가는 날 아침에 선사에 확인하세요.</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>장 보기 <small>차로 약 10분</small></h3>
+          <ul>
+            <li><b>한림민속오일장</b><span>날짜가 4나 9로 끝나는 날에 열립니다.</span></li>
+            <li><b>한림농협 하나로마트</b><span>바비큐 장보기에 좋습니다. 숯과 그릴은 미리 예약해 주세요(3만 원).</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>오름과 목장 <small>차로 15~25분</small></h3>
+          <ul>
+            <li><b>금오름</b><span>분화구 안에 작은 습지가 있습니다. 정상에서 비양도 쪽 노을이 보입니다.</span></li>
+            <li><b>성이시돌목장 · 정물오름</b><span>목장의 아치형 옛 건물 「테쉬폰」과 바로 옆 오름을 같이 둘러보세요.</span></li>
+            <li><b>새별오름</b><span>가을부터 겨울까지 억새가 덮는 오름입니다.</span></li>
+          </ul>
+        </div>
+        <div class="ngroup">
+          <h3>서쪽 해안 <small>차로 약 10~15분</small></h3>
+          <ul>
+            <li><b>월령리 선인장군락</b><span>바닷가 바위에 야생 선인장이 자랍니다.</span></li>
+            <li><b>판포포구</b><span>물이 맑은 작은 포구입니다.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="ntip">겨울엔 바닷바람이 셉니다. 오전엔 오름과 목장, 오후와 해 질 녘엔 바다로 가 보세요. 영업시간과 배 시간은 가는 날 한 번 더 확인해 주세요.</p>
     </div>
   </section>
 
