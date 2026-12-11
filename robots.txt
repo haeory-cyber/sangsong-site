@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sangsonghouse.com/sitemap.xml
+#DaumWebMasterTool:d4a76554a2ef5bc6d4bf4c5427b067e337f624e20a48c03bdac860322ccbec54:B5EkreSpcB4xXMZcGTwTDQ==
