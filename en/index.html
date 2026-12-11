@@ -29,7 +29,7 @@
 <link rel="preload" as="image" href="/images/garden-deck.jpg" media="(min-width:768px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/board.css?v=20261211">
+<link rel="stylesheet" href="/board.css?v=20261211b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <script type="application/ld+json">
@@ -547,6 +547,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         <label class="fld"><span>Message</span><textarea name="memo" maxlength="500" rows="3"></textarea></label>
         <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Minimum stay is 2 nights. A request alone does not confirm your booking.</span></p>
+        <p class="b-privacy">Your request details are used only to confirm the booking and send the payment text message, and are deleted 90 days after check-out. They are stored by Poomasi Consumer Life Cooperative.</p>
         <div class="b-act"><button class="btn btn-book" type="submit">Send request</button><p class="b-msg" id="bkMsg" role="status" aria-live="polite"></p></div>
       </form>
       <div class="refund">
@@ -738,7 +739,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         </div>
         <label class="fld"><span>Caption</span><input name="caption" type="text" maxlength="200"></label>
         <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>If other guests appear in your photo, please ask them first. The host may take photos down. Photos are resized and location data is removed before upload.</span></p>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Photos appear after the host has reviewed them. If other guests appear in your photo, please ask them first. Photos are resized and location data is removed before upload.</span></p>
         <progress class="b-prog" id="pProg" value="0" max="1" hidden></progress>
         <div class="b-act"><button class="btn btn-book" type="submit">Upload</button><p class="b-msg" id="pMsg" role="status" aria-live="polite"></p></div>
       </form>
@@ -886,6 +887,6 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
   lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?i+1:i-1);sx=null});
 })();
 </script>
-<script src="/board.js?v=20261211" defer></script>
+<script src="/board.js?v=20261211b" defer></script>
 </body>
 </html>

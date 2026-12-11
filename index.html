@@ -28,7 +28,7 @@
 <link rel="preload" as="image" href="images/garden-deck.jpg" media="(min-width:768px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/board.css?v=20261211">
+<link rel="stylesheet" href="/board.css?v=20261211b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <script type="application/ld+json">
@@ -545,6 +545,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         <label class="fld"><span>남길 말</span><textarea name="memo" maxlength="500" rows="3"></textarea></label>
         <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>최소 2박부터 신청할 수 있습니다. 신청만으로는 예약이 확정되지 않습니다.</span></p>
+        <p class="b-privacy">신청 정보는 예약 확인과 결제 문자 발송에만 쓰고, 퇴실 90일 뒤 지웁니다. 저장은 품앗이소비자생활협동조합이 맡아 합니다.</p>
         <div class="b-act"><button class="btn btn-book" type="submit">신청하기</button><p class="b-msg" id="bkMsg" role="status" aria-live="polite"></p></div>
       </form>
       <div class="refund">
@@ -734,7 +735,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         </div>
         <label class="fld"><span>한 줄 설명</span><input name="caption" type="text" maxlength="200"></label>
         <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>다른 손님 얼굴이 나온 사진은 그분 동의를 받고 올려 주세요. 주인이 보고 내릴 수 있습니다. 사진은 올리기 전에 크기를 줄이고 촬영 위치 정보를 지웁니다.</span></p>
+        <p class="b-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>사진은 주인이 확인한 뒤 올라갑니다. 다른 손님 얼굴이 나온 사진은 그분 동의를 받고 올려 주세요. 사진은 올리기 전에 크기를 줄이고 촬영 위치 정보를 지웁니다.</span></p>
         <progress class="b-prog" id="pProg" value="0" max="1" hidden></progress>
         <div class="b-act"><button class="btn btn-book" type="submit">올리기</button><p class="b-msg" id="pMsg" role="status" aria-live="polite"></p></div>
       </form>
@@ -883,6 +884,6 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
   lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?i+1:i-1);sx=null});
 })();
 </script>
-<script src="/board.js?v=20261211" defer></script>
+<script src="/board.js?v=20261211b" defer></script>
 </body>
 </html>

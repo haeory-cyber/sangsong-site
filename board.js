@@ -12,7 +12,7 @@ const BOOKING_OPEN=false;
       gbEmpty:'아직 남긴 글이 없습니다. 첫 글을 남겨 주세요.',gbLeft:'남은 글자 ',gbOk:'글을 남겼습니다. 고맙습니다.',
       needName:'이름을 적어 주세요.',needBody:'글을 적어 주세요.',
       phEmpty:'아직 올라온 사진이 없습니다. 머문 날의 사진을 첫 번째로 남겨 주세요.',needFile:'사진을 골라 주세요.',
-      max5:'사진은 한 번에 5장까지 올릴 수 있습니다.',prep:'사진 준비 중',up:'올리는 중',phOk:'사진을 올렸습니다. 고맙습니다.',
+      max5:'사진은 한 번에 5장까지 올릴 수 있습니다.',prep:'사진 준비 중',up:'올리는 중',phOk:'사진을 보냈습니다. 주인이 확인한 뒤 올라갑니다. 고맙습니다.',
       phPart:'장 올렸습니다. 올리지 못한 사진: ',badImg:'이 사진은 열 수 없습니다(다른 형식으로 저장해 주세요)',
       view:'크게 보기: ',photoOf:'님이 올린 사진',
       bkNeed:'입실일·퇴실일·인원·이름·휴대폰을 모두 적어 주세요.',bkPast:'입실일은 오늘 이후로 골라 주세요.',
@@ -22,7 +22,7 @@ const BOOKING_OPEN=false;
       gbEmpty:'No entries yet. Be the first to leave a note.',gbLeft:'Characters left: ',gbOk:'Thank you for your note.',
       needName:'Please enter your name.',needBody:'Please write a message.',
       phEmpty:'No guest photos yet. Be the first to share one from your stay.',needFile:'Please choose a photo.',
-      max5:'You can upload up to 5 photos at a time.',prep:'Preparing',up:'Uploading',phOk:'Photos uploaded. Thank you.',
+      max5:'You can upload up to 5 photos at a time.',prep:'Preparing',up:'Uploading',phOk:'Photos sent. They will appear after the host has reviewed them. Thank you.',
       phPart:' uploaded. Not uploaded: ',badImg:'this photo could not be opened (please save it in another format)',
       view:'View larger: ',photoOf:'Photo by ',
       bkNeed:'Please fill in check-in, check-out, guests, name and phone.',bkPast:'Check-in must be today or later.',
@@ -184,7 +184,7 @@ const BOOKING_OPEN=false;
             fd.append('w',r.w);fd.append('h',r.h);fd.append('file',r.blob,'photo.jpg');
             return api('/photos',{method:'POST',body:fd});
           },function(){throw new Error(T.badImg)}).then(function(d){
-            done++;if(d.item){tile(d.item,true);empty.hidden=true}
+            done++;if(d.item&&!d.pending){tile(d.item,true);empty.hidden=true} // 승인제: pending 이면 격자에 넣지 않는다
           }).catch(function(err){failed.push(f.name+' — '+err.message)}).then(function(){prog.value=n*2+2});
         });
       });
