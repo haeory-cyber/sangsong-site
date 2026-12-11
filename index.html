@@ -66,7 +66,8 @@
   --naver:#03c75a;
   --radius:14px;
   --max:1120px;
-  --font:"Hi Melody","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --font:"Gowun Dodum","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --font-hand:"Hi Melody","Gowun Dodum","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -75,6 +76,7 @@ body{margin:0;font-family:var(--font);font-size:16px;line-height:1.7;color:var(-
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,.brand,.pick h3{font-family:var(--font-hand)}
 ul{padding:0;list-style:none}
 section[id]{scroll-margin-top:64px}
 :where(a,button):focus-visible{outline:2px solid var(--grass);outline-offset:3px;border-radius:4px}
