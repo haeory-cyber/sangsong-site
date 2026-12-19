@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>상송하우스 통역</title>
+<meta name="theme-color" content="#2c2e2d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="상송 통역">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{
+  --paper:#f4f1ea;
+  --card:#fffdf8;
+  --line:#ddd7ca;
+  --ink:#232524;
+  --ink-2:#55585a;
+  --basalt:#2c2e2d;
+  --host:#c3352b;
+  --host-dk:#9c2820;
+  --guest:#2f5a3a;
+  --guest-dk:#22432a;
+  --focus:#1d6fd8;
+  --warn-bg:#fff1d6;
+  --warn-ink:#6b4500;
+  --radius:18px;
+  --font:"Gowun Dodum","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK SC","Noto Sans JP","Malgun Gothic",system-ui,sans-serif;
+  --font-hand:"Hi Melody","Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:20px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(circle at 12% 0%,rgba(195,53,43,.07),transparent 40%),radial-gradient(circle at 100% 30%,rgba(47,90,58,.07),transparent 45%)}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:where(button,select,textarea,summary,a):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:680px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 머리 */
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
+header h1{margin:0;font-family:var(--font-hand);font-weight:400;font-size:30px;line-height:1.1;flex:1 1 auto}
+header h1 small{display:block;font-family:var(--font);font-size:15px;color:var(--ink-2);margin-top:2px}
+.lang{display:flex;flex-direction:column;gap:2px;flex:1 1 220px}
+.lang label{font-size:16px;color:var(--ink-2)}
+.lang select{min-height:52px;padding:8px 40px 8px 14px;border:2px solid var(--basalt);border-radius:14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232c2e2d' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none;font-size:20px}
+.howto{margin:0 0 12px;padding:12px 14px;background:var(--basalt);color:#fff;border-radius:14px;font-size:19px;line-height:1.5}
+.howto b{color:#ffb3ab;font-weight:700}
+
+/* 말하기 버튼 */
+.mics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mic{position:relative;min-height:168px;border:0;border-radius:var(--radius);color:#fff;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.25;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .15s ease-out,box-shadow .15s ease-out}
+.mic:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.mic svg{width:44px;height:44px;flex:none}
+.mic .t1{font-size:22px;font-weight:700}
+.mic .t2{font-size:17px;opacity:.95}
+.mic.host{background:var(--host)}
+.mic.guest{background:var(--guest)}
+.mic.on{animation:pulse 1.2s ease-in-out infinite}
+.mic.on.host{background:var(--host-dk)}
+.mic.on.guest{background:var(--guest-dk)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.25)}50%{box-shadow:0 0 0 10px rgba(0,0,0,0)}}
+.status{min-height:1.6em;margin:10px 2px 0;font-size:19px;color:var(--ink-2)}
+.status.live{color:var(--ink);font-size:22px}
+.notice{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);font-size:19px}
+.notice[hidden]{display:none}
+
+/* 글 입력 */
+.typebox{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.typebox label{display:block;font-size:18px;color:var(--ink-2);margin-bottom:6px}
+.typebox textarea{width:100%;min-height:84px;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:21px;resize:vertical}
+.typebox textarea:focus{border-color:var(--basalt)}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tbtn{min-height:56px;border-radius:14px;border:2px solid;background:#fff;font-size:18px;font-weight:700;line-height:1.25;padding:6px 8px}
+.tbtn.host{border-color:var(--host);color:var(--host-dk)}
+.tbtn.guest{border-color:var(--guest);color:var(--guest-dk)}
+.tbtn:disabled,.mic:disabled{opacity:.55;cursor:wait}
+
+/* 결과 카드 */
+h2{font-family:var(--font-hand);font-weight:400;font-size:28px;margin:26px 2px 10px;line-height:1.2}
+.results{display:flex;flex-direction:column;gap:12px}
+.empty{color:var(--ink-2);font-size:18px;padding:4px 2px}
+.card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--basalt);border-radius:var(--radius);padding:14px 16px;transition:transform .3s ease-out}
+.card.from-host{border-left-color:var(--host)}
+.card.from-guest{border-left-color:var(--guest)}
+.card .who{font-size:16px;color:var(--ink-2);margin:0}
+.card .src{font-size:19px;color:var(--ink-2);margin:2px 0 8px}
+.card .out{font-size:30px;line-height:1.4;margin:0;color:var(--ink);font-weight:700}
+.card.old .out{font-size:23px;font-weight:400}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act{min-height:48px;padding:8px 14px;border-radius:999px;border:2px solid var(--basalt);background:#fff;font-size:17px;display:inline-flex;align-items:center;gap:6px}
+.act svg{width:20px;height:20px}
+.card.flip{transform:rotate(180deg)}
+.card.err{border-left-color:#b45309;background:var(--warn-bg)}
+.card.err .out{color:var(--warn-ink);font-size:23px}
+
+/* 자주 쓰는 말 */
+.phr-note{font-size:17px;color:var(--ink-2);margin:-4px 2px 10px}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+details.grp summary{list-style:none;min-height:58px;padding:12px 16px;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::after{content:"";width:12px;height:12px;border-right:3px solid var(--basalt);border-bottom:3px solid var(--basalt);transform:rotate(45deg);transition:transform .2s ease-out;margin-right:4px}
+details.grp[open] summary::after{transform:rotate(-135deg)}
+.plist{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
+.ph{text-align:left;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;line-height:1.35}
+.ph .k{display:block;font-size:20px}
+.ph .g{display:block;font-size:16px;color:var(--ink-2);margin-top:2px}
+.ph:active{background:#f0ece2}
+
+/* 크게 보기 */
+.big{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.big[hidden]{display:none}
+.big .face{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;transition:transform .3s ease-out;overflow:auto}
+.big.flip .face{transform:rotate(180deg)}
+.big .bg{font-size:clamp(32px,9vw,52px);line-height:1.3;font-weight:700;margin:0}
+.big .bk{font-size:21px;color:var(--ink-2);margin:0;padding-top:12px;border-top:2px dashed var(--line)}
+.big .bl{font-size:16px;color:var(--ink-2);margin:0}
+.big .bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.big .bar button{min-height:64px;border-radius:16px;border:2px solid var(--basalt);background:#fff;font-size:18px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
+.big .bar button svg{width:24px;height:24px}
+.big .bar .close{background:var(--basalt);color:#fff}
+
+footer{margin-top:26px;font-size:15px;color:var(--ink-2);line-height:1.55;text-align:center}
+@media (min-width:600px){.mic{min-height:200px}.mic .t1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>상송하우스 통역<small>Sangsong House · Penterjemah</small></h1>
+    <div class="lang">
+      <label for="lang">손님 말</label>
+      <select id="lang">
+        <option value="ms">말레이어 · Bahasa Melayu</option>
+        <option value="en">영어 · English</option>
+        <option value="id">인도네시아어 · Bahasa Indonesia</option>
+        <option value="zh-CN">중국어 · 中文</option>
+        <option value="ja">일본어 · 日本語</option>
+      </select>
+    </div>
+  </header>
+
+  <p class="howto"><b>빨간 버튼</b> 누르고 말하세요. 손님 차례엔 손님 버튼을 눌러 폰을 건네세요.</p>
+
+  <main>
+    <div class="mics">
+      <button class="mic host" id="micHost" type="button" aria-describedby="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>
+        <span class="t1">주인 말하기</span><span class="t2">한국어</span>
+      </button>
+      <button class="mic guest" id="micGuest" type="button" aria-describedby="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>
+        <span class="t1" id="guestT1">Tetamu bercakap</span><span class="t2">손님 말하기</span>
+      </button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="notice" id="notice" hidden></p>
+
+    <div class="typebox">
+      <label for="txt">글로 써도 됩니다</label>
+      <textarea id="txt" rows="2" placeholder="여기에 쓰고 아래 버튼을 누르세요" autocomplete="off"></textarea>
+      <div class="tbtns">
+        <button class="tbtn host" id="typeHost" type="button">한국어 → <span id="toName">말레이어</span></button>
+        <button class="tbtn guest" id="typeGuest" type="button"><span id="fromName">말레이어</span> → 한국어</button>
+      </div>
+    </div>
+
+    <h2>방금 한 말</h2>
+    <div class="results" id="results"><p class="empty" id="empty">아직 없어요. 버튼을 눌러 말해 보세요.</p></div>
+
+    <h2>자주 쓰는 말</h2>
+    <p class="phr-note">인터넷 없이도 됩니다. 누르면 크게 보이고 읽어 줍니다.</p>
+    <div id="phrases"></div>
+  </main>
+
+  <footer>번역은 구글 번역을 씁니다. 이름·여권번호·카드번호는 말하지 마세요.<br>대화는 저장하지 않습니다. 새로고침하면 사라집니다.</footer>
+</div>
+
+<div class="big" id="big" hidden role="dialog" aria-modal="true" aria-labelledby="bigG">
+  <div class="face">
+    <p class="bl" id="bigL"></p>
+    <p class="bg" id="bigG"></p>
+    <p class="bk" id="bigK"></p>
+  </div>
+  <div class="bar">
+    <button type="button" id="bigSay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>다시 듣기</button>
+    <button type="button" id="bigFlip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>돌려 보기</button>
+    <button type="button" id="bigClose" class="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 언어 ---------- */
+var LANGS={
+  'ms':   {ko:'말레이어',     sr:'ms-MY', tts:['ms','id'], self:'Bahasa Melayu', speak:'Tetamu bercakap', listen:'Sedang mendengar… sila bercakap.', phr:'ms'},
+  'en':   {ko:'영어',         sr:'en-US', tts:['en'],      self:'English',       speak:'Guest speaks',    listen:'Listening… please speak.',          phr:'en'},
+  'id':   {ko:'인도네시아어', sr:'id-ID', tts:['id','ms'], self:'Bahasa Indonesia', speak:'Tamu berbicara', listen:'Mendengarkan… silakan bicara.',   phr:'en'},
+  'zh-CN':{ko:'중국어',       sr:'zh-CN', tts:['zh'],      self:'中文',          speak:'客人说话',        listen:'正在听…请说话。',                    phr:'en'},
+  'ja':   {ko:'일본어',       sr:'ja-JP', tts:['ja'],      self:'日本語',        speak:'お客様が話す',    listen:'聞いています…話してください。',      phr:'en'}
+};
+var KEY='sangsong_talk_lang';
+var lang='ms';
+try{var saved=localStorage.getItem(KEY); if(saved&&LANGS[saved]) lang=saved;}catch(e){}
+
+/* ---------- 자주 쓰는 말 (한국어·영어·말레이어 직접 번역) ---------- */
+var PHRASES=[
+ ['맞이',[
+  ['환영합니다!','Welcome!','Selamat datang!'],
+  ['저희가 이 집 주인입니다.','We are the owners of this house.','Kami pemilik rumah ini.'],
+  ['제주 여행 즐겁게 하세요.','We hope you enjoy your trip in Jeju!','Semoga percutian anda di Jeju menyeronokkan!'],
+  ['필요한 것이 있으면 언제든 말씀하세요.','If you need anything, please let us know anytime.','Jika anda memerlukan apa-apa, sila beritahu kami bila-bila masa.'],
+  ['감사합니다.','Thank you very much.','Terima kasih banyak-banyak.']
+ ]],
+ ['집 안내',[
+  ['입실은 오후 3시, 퇴실은 오전 11시입니다.','Check-in is at 3 p.m. and check-out is at 11 a.m.','Daftar masuk pada pukul 3 petang dan daftar keluar pada pukul 11 pagi.'],
+  ['도어락 비밀번호는 문자로 보내 드렸어요.','We have sent you the door lock code by message.','Kami telah menghantar kod kunci pintu melalui mesej.'],
+  ['신발은 현관에서 벗어 주세요.','Please take off your shoes at the entrance.','Sila tanggalkan kasut di pintu masuk.'],
+  ['침실 두 개는 2층에 있고, 욕실은 층마다 하나씩 있어요.','Both bedrooms are upstairs, and there is a bathroom on each floor.','Kedua-dua bilik tidur berada di tingkat atas, dan ada bilik air di setiap tingkat.'],
+  ['세탁기와 건조기를 쓰셔도 됩니다.','You are welcome to use the washing machine and the dryer.','Anda boleh menggunakan mesin basuh dan mesin pengering.'],
+  ['바닥 난방(보일러)은 이 버튼으로 켜요.','You can turn on the floor heating with this button.','Pemanas lantai boleh dihidupkan dengan butang ini.'],
+  ['와이파이 비밀번호를 알려 드릴게요.','Let me give you the Wi-Fi password.','Saya akan berikan kata laluan Wi-Fi.'],
+  ['집 안에서는 담배를 피울 수 없어요. 담배는 마당 밖에서 피워 주세요.','Smoking is not allowed inside the house. Please smoke outside the yard.','Dilarang merokok di dalam rumah. Sila merokok di luar halaman rumah.'],
+  ['죄송하지만 반려동물은 안 됩니다.','Sorry, pets are not allowed.','Maaf, haiwan peliharaan tidak dibenarkan.']
+ ]],
+ ['쓰레기',[
+  ['쓰레기는 나눠서 버려 주세요.','Please sort your rubbish before throwing it away.','Sila asingkan sampah sebelum membuangnya.'],
+  ['음식물 쓰레기는 따로 버려 주세요.','Please throw away food waste separately.','Sila buang sisa makanan secara berasingan.'],
+  ['플라스틱, 캔, 종이는 따로 모아 주세요.','Please keep plastic, cans and paper separate.','Sila asingkan plastik, tin dan kertas.'],
+  ['일반 쓰레기는 전용 봉투(종량제 봉투)에 넣어 주세요.','Please put general rubbish in the special rubbish bag.','Sila masukkan sampah biasa ke dalam beg sampah khas.']
+ ]],
+ ['바비큐',[
+  ['바비큐는 30,000원입니다. 참숯과 그릴을 준비해 드려요.','Barbecue is 30,000 won, including charcoal and a grill.','Barbeku berharga 30,000 won, termasuk arang dan pemanggang.'],
+  ['몇 시에 바비큐 하실래요?','What time would you like to have the barbecue?','Pukul berapa anda ingin mengadakan barbeku?'],
+  ['준비해 두겠습니다.','We will have it ready for you.','Kami akan sediakannya untuk anda.'],
+  ['불 조심해 주세요.','Please be careful with the fire.','Sila berhati-hati dengan api.']
+ ]],
+ ['주차 · 주변',[
+  ['차는 두 대 세울 수 있어요.','There is parking for two cars.','Ada tempat letak kereta untuk dua buah kereta.'],
+  ['협재·금능 해수욕장은 차로 10분쯤 걸려요.','Hyeopjae and Geumneung beaches are about 10 minutes away by car.','Pantai Hyeopjae dan Geumneung terletak kira-kira 10 minit dengan kereta.'],
+  ['가까운 마트와 편의점을 알려 드릴게요.','Let me show you the nearest supermarket and convenience store.','Biar saya tunjukkan pasar raya dan kedai serbaneka yang terdekat.'],
+  ['큰 마트는 한림 하나로마트가 가까워요.','The nearest big supermarket is Hanaro Mart in Hallim.','Pasar raya besar yang paling dekat ialah Hanaro Mart di Hallim.'],
+  ['택시 불러 드릴까요?','Shall I call a taxi for you?','Perlukah saya panggilkan teksi untuk anda?']
+ ]],
+ ['퇴실',[
+  ['퇴실은 오전 11시까지예요.','Check-out is by 11 a.m.','Daftar keluar selewat-lewatnya pukul 11 pagi.'],
+  ['나가실 때 열쇠와 창문을 확인해 주세요.','Before you leave, please check the keys and windows.','Sebelum bertolak, sila semak kunci dan tingkap.'],
+  ['즐겁게 지내셨나요?','Did you enjoy your stay?','Adakah anda seronok menginap di sini?'],
+  ['후기를 남겨 주시면 저희에게 큰 힘이 돼요.','A review from you would mean a lot to us.','Jika anda sudi meninggalkan ulasan, ia amat bermakna bagi kami.'],
+  ['안녕히 가세요. 또 오세요!','Have a safe trip, and please come again!','Selamat jalan, jemput datang lagi!']
+ ]],
+ ['아플 때 · 급할 때',[
+  ['어디 아프신 곳이 있나요?','Are you hurt or feeling unwell?','Adakah anda sakit atau berasa tidak sihat?'],
+  ['병원이나 119(응급)에 연락할까요?','Shall we call a hospital or 119 (emergency)?','Perlukah kami hubungi hospital atau 119 (kecemasan)?'],
+  ['잠깐만 기다려 주세요.','Please wait a moment.','Sila tunggu sebentar.'],
+  ['천천히 다시 말씀해 주세요.','Could you say that again slowly, please?','Boleh tolong ulang sekali lagi dengan perlahan-lahan?']
+ ]],
+ ['말레이시아 손님 배려',[
+  ['할랄 음식이 필요하신가요?','Do you need halal food?','Adakah anda memerlukan makanan halal?'],
+  ['이 음식에는 돼지고기가 들어 있어요.','This food contains pork.','Makanan ini mengandungi daging babi.'],
+  ['이 음식에는 돼지고기가 들어 있지 않아요.','This food does not contain pork.','Makanan ini tidak mengandungi daging babi.'],
+  ['조용히 기도할 곳이 필요하신가요?','Do you need a quiet place to pray?','Adakah anda memerlukan tempat yang tenang untuk solat?'],
+  ['기도 방향(키블라)은 서쪽에서 조금 북쪽이에요(약 286도).','The qibla direction is west, slightly to the north (about 286°).','Arah kiblat ialah ke barat, condong sedikit ke utara (kira-kira 286°).']
+ ]]
+];
+
+/* ---------- 요소 ---------- */
+var $=function(id){return document.getElementById(id)};
+var sel=$('lang'), micHost=$('micHost'), micGuest=$('micGuest'), statusEl=$('status'), notice=$('notice'),
+    txt=$('txt'), results=$('results'), empty=$('empty'), big=$('big');
+var MAX_CARDS=6;
+
+/* ---------- 읽어 주기 ---------- */
+var synth=window.speechSynthesis||null, voices=[];
+function loadVoices(){ if(synth){ voices=synth.getVoices()||[]; } }
+if(synth){ loadVoices(); if('onvoiceschanged' in synth) synth.onvoiceschanged=loadVoices; }
+function pickVoice(prefixes){
+  for(var i=0;i<prefixes.length;i++){
+    var p=prefixes[i].toLowerCase();
+    for(var j=0;j<voices.length;j++){
+      var vl=(voices[j].lang||'').toLowerCase().replace('_','-');
+      if(vl===p||vl.indexOf(p+'-')===0) return voices[j];
+    }
+  }
+  return null;
+}
+var unlocked=false;
+function unlockSpeech(){ // 아이폰: 첫 읽기는 손가락 누름 안에서만 된다
+  if(unlocked||!synth) return; unlocked=true;
+  try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; synth.speak(u); }catch(e){}
+}
+function speak(text, code){ // code: 'ko' 또는 손님 언어 코드
+  if(!synth||!text) return;
+  var prefixes = code==='ko' ? ['ko'] : (LANGS[code]?LANGS[code].tts:[code]);
+  var v=pickVoice(prefixes);
+  try{
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    if(v){ u.voice=v; u.lang=v.lang; } else { u.lang = code==='ko'?'ko-KR':(LANGS[code]?LANGS[code].sr:code); }
+    u.rate=0.9;
+    synth.speak(u);
+    if(!v && voices.length){ showNotice('이 폰에는 '+(code==='ko'?'한국어':LANGS[code].ko)+' 읽는 목소리가 없어요. 화면 글자를 보여 주세요.'); }
+  }catch(e){}
+}
+
+/* ---------- 알림 ---------- */
+var noticeTimer;
+function showNotice(msg){ notice.textContent=msg; notice.hidden=false; clearTimeout(noticeTimer); noticeTimer=setTimeout(function(){notice.hidden=true},7000); }
+function setStatus(msg, live){ statusEl.textContent=msg||''; statusEl.className='status'+(live?' live':''); }
+
+/* ---------- 번역 ---------- */
+var NET_MSG='인터넷 연결을 확인해 주세요';
+function translate(text, sl, tl){
+  var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)+'&dt=t&q='+encodeURIComponent(text);
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){ if(ctl) ctl.abort(); },10000);
+  return fetch(url,{signal:ctl?ctl.signal:undefined, credentials:'omit', referrerPolicy:'no-referrer'})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(d){
+      clearTimeout(timer);
+      var out=(d&&d[0]||[]).map(function(s){return s&&s[0]?s[0]:''}).join('').trim();
+      if(!out) throw new Error('empty');
+      return out;
+    }, function(e){ clearTimeout(timer); throw e; });
+}
+
+var busy=false;
+function setBusy(b){ busy=b; [micHost,micGuest,$('typeHost'),$('typeGuest')].forEach(function(x){x.disabled=b}); }
+
+function run(side, text){ // side: 'host'(한국어→손님) | 'guest'(손님→한국어)
+  text=(text||'').trim(); if(!text||busy) return;
+  var g=lang, sl=side==='host'?'ko':g, tl=side==='host'?g:'ko';
+  setBusy(true); setStatus('번역하는 중…');
+  translate(text, sl, tl).then(function(out){
+    setStatus('');
+    if(txt.value.trim()===text) txt.value='';
+    addCard(side, text, out, tl);
+    speak(out, tl==='ko'?'ko':g);
+  }).catch(function(){
+    setStatus('');
+    addErr(text);
+  }).then(function(){ setBusy(false); });
+}
+
+/* ---------- 카드 (화면에만, 저장 안 함) ---------- */
+var ICON_SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+var ICON_FLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>';
+var ICON_BIG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function actBtn(icon, label, fn){ var b=el('button','act'); b.type='button'; b.innerHTML=icon; b.appendChild(document.createTextNode(label)); b.addEventListener('click',fn); return b; }
+
+function pushCard(card){
+  empty.hidden=true;
+  var olds=results.querySelectorAll('.card'); for(var i=0;i<olds.length;i++) olds[i].classList.add('old');
+  results.insertBefore(card, results.firstChild);
+  var all=results.querySelectorAll('.card'); for(var k=MAX_CARDS;k<all.length;k++) all[k].remove();
+  card.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function addCard(side, src, out, outLang){
+  var g=lang, card=el('div','card from-'+side);
+  card.setAttribute('lang', outLang==='ko'?'ko':g);
+  card.appendChild(el('p','who', side==='host' ? '주인 → 손님 ('+LANGS[g].ko+')' : '손님 → 주인 (한국어)'));
+  var s=el('p','src',src); s.setAttribute('lang', side==='host'?'ko':g); card.appendChild(s);
+  card.appendChild(el('p','out',out));
+  var acts=el('div','acts');
+  acts.appendChild(actBtn(ICON_SAY,'다시 듣기',function(){ unlockSpeech(); speak(out, outLang==='ko'?'ko':g); }));
+  if(side==='host') acts.appendChild(actBtn(ICON_FLIP,'손님 쪽으로 돌리기',function(){ card.classList.toggle('flip'); }));
+  acts.appendChild(actBtn(ICON_BIG,'크게 보기',function(){
+    openBig(out, side==='host'?src:'', outLang==='ko'?'한국어':LANGS[g].self, outLang==='ko'?'ko':g, side==='host');
+  }));
+  card.appendChild(acts);
+  pushCard(card);
+}
+function addErr(src){
+  var card=el('div','card err');
+  card.appendChild(el('p','src',src));
+  card.appendChild(el('p','out',NET_MSG));
+  var acts=el('div','acts');
+  acts.appendChild(actBtn(ICON_FLIP,'다시 해 보기',function(){ card.remove(); if(!results.querySelector('.card')) empty.hidden=false; txt.value=src; txt.focus(); }));
+  card.appendChild(acts);
+  pushCard(card);
+}
+
+/* ---------- 크게 보기 ---------- */
+var bigState=null, lastFocus=null;
+function openBig(g, k, label, code, flipDefault){
+  bigState={g:g, code:code};
+  $('bigG').textContent=g; $('bigG').setAttribute('lang', code==='ko'?'ko':code);
+  $('bigK').textContent=k; $('bigK').hidden=!k;
+  $('bigL').textContent=label;
+  big.classList.toggle('flip', false);
+  lastFocus=document.activeElement;
+  big.hidden=false; document.body.style.overflow='hidden';
+  $('bigClose').focus();
+  speak(g, code);
+}
+function closeBig(){ big.hidden=true; document.body.style.overflow=''; if(synth) synth.cancel(); if(lastFocus) lastFocus.focus(); }
+$('bigSay').addEventListener('click',function(){ if(bigState) speak(bigState.g, bigState.code); });
+$('bigFlip').addEventListener('click',function(){ big.classList.toggle('flip'); });
+$('bigClose').addEventListener('click',closeBig);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!big.hidden) closeBig(); });
+
+/* ---------- 자주 쓰는 말 그리기 ---------- */
+function renderPhrases(){
+  var box=$('phrases'), useMs=LANGS[lang].phr==='ms';
+  var open={}; box.querySelectorAll('details').forEach(function(d,i){ if(d.open) open[i]=1; });
+  box.textContent='';
+  PHRASES.forEach(function(grp,gi){
+    var d=el('details','grp'); if(open[gi]||(gi===0&&!box.dataset.init)) d.open=true;
+    d.appendChild(el('summary',null,grp[0]));
+    var list=el('div','plist');
+    grp[1].forEach(function(p){
+      var gtext=useMs?p[2]:p[1], gcode=useMs?'ms':'en';
+      var b=el('button','ph'); b.type='button';
+      b.appendChild(el('span','k',p[0]));
+      var gs=el('span','g',gtext); gs.setAttribute('lang',gcode); b.appendChild(gs);
+      b.addEventListener('click',function(){
+        unlockSpeech();
+        openBig(gtext, p[0], useMs?'Bahasa Melayu':(lang==='en'?'English':'English (영어로 보여 줍니다)'), gcode, false);
+      });
+      list.appendChild(b);
+    });
+    d.appendChild(list); box.appendChild(d);
+  });
+  box.dataset.init='1';
+}
+
+/* ---------- 언어 바꾸기 ---------- */
+function applyLang(){
+  var L=LANGS[lang];
+  sel.value=lang;
+  $('guestT1').textContent=L.speak; $('guestT1').setAttribute('lang',lang);
+  micGuest.querySelector('.t2').textContent='손님 말하기 · '+L.ko;
+  $('toName').textContent=L.ko; $('fromName').textContent=L.ko;
+  renderPhrases();
+}
+sel.addEventListener('change',function(){
+  lang=LANGS[sel.value]?sel.value:'ms';
+  try{ localStorage.setItem(KEY, lang); }catch(e){}
+  applyLang();
+});
+
+/* ---------- 받아쓰기 ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var rec=null, recSide=null;
+function micLabel(side, on){
+  var b=side==='host'?micHost:micGuest;
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-pressed',on?'true':'false');
+}
+function stopRec(){ if(rec){ try{rec.stop()}catch(e){} } }
+function listen(side){
+  unlockSpeech();
+  if(busy) return;
+  if(!SR){
+    showNotice('이 브라우저는 말로 받아쓰기가 안 돼요. 아래 칸에 글로 써 주세요.');
+    txt.focus(); return;
+  }
+  if(rec){ var same=recSide===side; stopRec(); if(same) return; }
+  if(synth) synth.cancel();
+  var r=new SR(), finalText='', interim='';
+  rec=r; recSide=side;
+  r.lang = side==='host' ? 'ko-KR' : LANGS[lang].sr;
+  r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
+  r.onstart=function(){ micLabel(side,true); setStatus(side==='host'?'듣고 있어요… 말씀하세요. (다 하면 버튼을 한 번 더)':LANGS[lang].listen+' (듣는 중)', false); };
+  r.onresult=function(e){
+    interim=''; finalText='';
+    for(var i=0;i<e.results.length;i++){ var t=e.results[i][0].transcript; if(e.results[i].isFinal) finalText+=t; else interim+=t; }
+    setStatus((finalText+interim).trim(), true);
+  };
+  r.onerror=function(e){
+    var m={'not-allowed':'마이크를 쓰게 허락해 주세요. (주소창 옆 자물쇠 → 마이크 허용)','service-not-allowed':'마이크를 쓰게 허락해 주세요.','no-speech':'말소리가 안 들렸어요. 버튼을 다시 누르고 말해 주세요.','audio-capture':'마이크를 찾지 못했어요.','network':NET_MSG,'language-not-supported':'이 폰은 이 언어 받아쓰기가 안 돼요. 아래 칸에 글로 써 주세요.'}[e.error];
+    if(m) showNotice(m);
+  };
+  r.onend=function(){
+    micLabel(side,false);
+    if(rec===r){ rec=null; recSide=null; }
+    var t=(finalText||interim).trim();
+    setStatus('');
+    if(t) run(side,t);
+  };
+  try{ r.start(); }catch(e){ rec=null; micLabel(side,false); showNotice('잠시 뒤 다시 눌러 주세요.'); }
+}
+micHost.addEventListener('click',function(){ listen('host'); });
+micGuest.addEventListener('click',function(){ listen('guest'); });
+$('typeHost').addEventListener('click',function(){ unlockSpeech(); run('host',txt.value); });
+$('typeGuest').addEventListener('click',function(){ unlockSpeech(); run('guest',txt.value); });
+if(!SR){ showNotice('이 브라우저는 말로 받아쓰기가 안 돼요. 아래 칸에 글로 써 주세요.'); clearTimeout(noticeTimer); }
+
+applyLang();
+})();
+</script>
+</body>
+</html>
