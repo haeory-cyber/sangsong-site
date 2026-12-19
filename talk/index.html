@@ -25,6 +25,8 @@
   --host-dk:#9c2820;
   --guest:#2f5a3a;
   --guest-dk:#22432a;
+  --jimmy:#24508a;
+  --jimmy-dk:#1a3a66;
   --focus:#1d6fd8;
   --warn-bg:#fff1d6;
   --warn-ink:#6b4500;
@@ -64,6 +66,9 @@ header h1 small{display:block;font-family:var(--font);font-size:15px;color:var(-
 .mic.on{animation:pulse 1.2s ease-in-out infinite}
 .mic.on.host{background:var(--host-dk)}
 .mic.on.guest{background:var(--guest-dk)}
+.mic.jimmy{background:var(--jimmy);grid-column:1/-1;min-height:120px;flex-direction:row;gap:14px}
+.mic.on.jimmy{background:var(--jimmy-dk)}
+.mic.jimmy .tt{display:flex;flex-direction:column;gap:4px;text-align:left}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.25)}50%{box-shadow:0 0 0 10px rgba(0,0,0,0)}}
 .status{min-height:1.6em;margin:10px 2px 0;font-size:19px;color:var(--ink-2)}
 .status.live{color:var(--ink);font-size:22px}
@@ -79,6 +84,7 @@ header h1 small{display:block;font-family:var(--font);font-size:15px;color:var(-
 .tbtn{min-height:56px;border-radius:14px;border:2px solid;background:#fff;font-size:18px;font-weight:700;line-height:1.25;padding:6px 8px}
 .tbtn.host{border-color:var(--host);color:var(--host-dk)}
 .tbtn.guest{border-color:var(--guest);color:var(--guest-dk)}
+.tbtn.jimmy{border-color:var(--jimmy);color:var(--jimmy-dk);grid-column:1/-1}
 .tbtn:disabled,.mic:disabled{opacity:.55;cursor:wait}
 
 /* 결과 카드 */
@@ -88,6 +94,9 @@ h2{font-family:var(--font-hand);font-weight:400;font-size:28px;margin:26px 2px 1
 .card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--basalt);border-radius:var(--radius);padding:14px 16px;transition:transform .3s ease-out}
 .card.from-host{border-left-color:var(--host)}
 .card.from-guest{border-left-color:var(--guest)}
+.card.from-jimmy{border-left-color:var(--jimmy)}
+.card .ko{font-size:17px;color:var(--ink-2);margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line)}
+.card .owner{font-size:16px;color:var(--jimmy-dk);margin:6px 0 0;font-weight:700}
 .card .who{font-size:16px;color:var(--ink-2);margin:0}
 .card .src{font-size:19px;color:var(--ink-2);margin:2px 0 8px}
 .card .out{font-size:30px;line-height:1.4;margin:0;color:var(--ink);font-weight:700}
@@ -146,7 +155,7 @@ footer{margin-top:26px;font-size:15px;color:var(--ink-2);line-height:1.55;text-a
     </div>
   </header>
 
-  <p class="howto"><b>빨간 버튼</b> 누르고 말하세요. 손님 차례엔 손님 버튼을 눌러 폰을 건네세요.</p>
+  <p class="howto"><b>빨간 버튼</b> 누르고 말하세요. 손님 차례엔 손님 버튼을 눌러 폰을 건네세요. 집에 대해 물으면 <b>파란 버튼</b>으로 지미가 바로 답합니다.</p>
 
   <main>
     <div class="mics">
@@ -158,6 +167,10 @@ footer{margin-top:26px;font-size:15px;color:var(--ink-2);line-height:1.55;text-a
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>
         <span class="t1" id="guestT1">Tetamu bercakap</span><span class="t2">손님 말하기</span>
       </button>
+      <button class="mic jimmy" id="micJimmy" type="button" aria-describedby="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16h.01"/></svg>
+        <span class="tt"><span class="t1" id="jimmyT1">Tanya Jimmy</span><span class="t2" id="jimmyT2">손님이 지미에게 묻기 · 집 안내를 바로 답해요</span></span>
+      </button>
     </div>
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <p class="notice" id="notice" hidden></p>
@@ -168,6 +181,7 @@ footer{margin-top:26px;font-size:15px;color:var(--ink-2);line-height:1.55;text-a
       <div class="tbtns">
         <button class="tbtn host" id="typeHost" type="button">한국어 → <span id="toName">말레이어</span></button>
         <button class="tbtn guest" id="typeGuest" type="button"><span id="fromName">말레이어</span> → 한국어</button>
+        <button class="tbtn jimmy" id="typeJimmy" type="button"><span id="askName">Tanya Jimmy</span> (지미에게 묻기)</button>
       </div>
     </div>
 
@@ -179,7 +193,7 @@ footer{margin-top:26px;font-size:15px;color:var(--ink-2);line-height:1.55;text-a
     <div id="phrases"></div>
   </main>
 
-  <footer>번역은 구글 번역을 씁니다. 이름·여권번호·카드번호는 말하지 마세요.<br>대화는 저장하지 않습니다. 새로고침하면 사라집니다.</footer>
+  <footer>번역은 구글 번역을 씁니다. 이름·여권번호·카드번호는 말하지 마세요.<br>번역한 대화는 저장하지 않습니다. 새로고침하면 사라집니다.<br>「지미에게 묻기」는 품앗이 서버의 AI 지미가 집 안내만 보고 답합니다. 물은 말과 답은 주인 부부가 보도록 남습니다. 주인이 정할 일은 주인께 전합니다.</footer>
 </div>
 
 <div class="big" id="big" hidden role="dialog" aria-modal="true" aria-labelledby="bigG">
@@ -201,11 +215,11 @@ footer{margin-top:26px;font-size:15px;color:var(--ink-2);line-height:1.55;text-a
 
 /* ---------- 언어 ---------- */
 var LANGS={
-  'ms':   {ko:'말레이어',     sr:'ms-MY', tts:['ms','id'], self:'Bahasa Melayu', speak:'Tetamu bercakap', listen:'Sedang mendengar… sila bercakap.', phr:'ms'},
-  'en':   {ko:'영어',         sr:'en-US', tts:['en'],      self:'English',       speak:'Guest speaks',    listen:'Listening… please speak.',          phr:'en'},
-  'id':   {ko:'인도네시아어', sr:'id-ID', tts:['id','ms'], self:'Bahasa Indonesia', speak:'Tamu berbicara', listen:'Mendengarkan… silakan bicara.',   phr:'en'},
-  'zh-CN':{ko:'중국어',       sr:'zh-CN', tts:['zh'],      self:'中文',          speak:'客人说话',        listen:'正在听…请说话。',                    phr:'en'},
-  'ja':   {ko:'일본어',       sr:'ja-JP', tts:['ja'],      self:'日本語',        speak:'お客様が話す',    listen:'聞いています…話してください。',      phr:'en'}
+  'ms':   {ko:'말레이어',     sr:'ms-MY', tts:['ms','id'], self:'Bahasa Melayu', speak:'Tetamu bercakap', listen:'Sedang mendengar… sila bercakap.', phr:'ms', ask:'Tanya Jimmy', askSub:'Tanya tentang rumah ini — Jimmy jawab terus', think:'Jimmy sedang berfikir…'},
+  'en':   {ko:'영어',         sr:'en-US', tts:['en'],      self:'English',       speak:'Guest speaks',    listen:'Listening… please speak.',          phr:'en', ask:'Ask Jimmy', askSub:'Ask about the house — Jimmy answers right away', think:'Jimmy is thinking…'},
+  'id':   {ko:'인도네시아어', sr:'id-ID', tts:['id','ms'], self:'Bahasa Indonesia', speak:'Tamu berbicara', listen:'Mendengarkan… silakan bicara.',   phr:'en', ask:'Tanya Jimmy', askSub:'Tanya soal rumah ini — Jimmy langsung jawab', think:'Jimmy sedang berpikir…'},
+  'zh-CN':{ko:'중국어',       sr:'zh-CN', tts:['zh'],      self:'中文',          speak:'客人说话',        listen:'正在听…请说话。',                    phr:'en', ask:'问 Jimmy', askSub:'关于房子的问题，Jimmy 马上回答', think:'Jimmy 正在想…'},
+  'ja':   {ko:'일본어',       sr:'ja-JP', tts:['ja'],      self:'日本語',        speak:'お客様が話す',    listen:'聞いています…話してください。',      phr:'en', ask:'Jimmyに聞く', askSub:'家のことをJimmyがすぐ答えます', think:'Jimmyが考えています…'}
 };
 var KEY='sangsong_talk_lang';
 var lang='ms';
@@ -333,7 +347,40 @@ function translate(text, sl, tl){
 }
 
 var busy=false;
-function setBusy(b){ busy=b; [micHost,micGuest,$('typeHost'),$('typeGuest')].forEach(function(x){x.disabled=b}); }
+function setBusy(b){ busy=b; [micHost,micGuest,$('micJimmy'),$('typeHost'),$('typeGuest'),$('typeJimmy')].forEach(function(x){x.disabled=b}); }
+
+/* ---------- 지미에게 묻기 (품앗이 서버 AI, 집 안내로만 답함) ---------- */
+var ASK_API=location.hostname==='localhost'?'http://localhost:8802/ask':'https://sangsong-talk.poomasi.org/ask';
+function ask(text){
+  text=(text||'').trim(); if(!text||busy) return;
+  var g=lang, ctl=window.AbortController?new AbortController():null, timer=setTimeout(function(){ if(ctl) ctl.abort(); },45000);
+  setBusy(true); setStatus(LANGS[g].think);
+  fetch(ASK_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:text,lang:g}),signal:ctl?ctl.signal:undefined,credentials:'omit',referrerPolicy:'no-referrer'})
+  .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+  .then(function(d){
+    clearTimeout(timer); setStatus('');
+    if(!d||!d.answer) throw new Error('empty');
+    if(txt.value.trim()===text) txt.value='';
+    addJimmyCard(text, d);
+    speak(d.answer, g);
+  }).catch(function(){ clearTimeout(timer); setStatus(''); addErr(text); })
+  .then(function(){ setBusy(false); });
+}
+function addJimmyCard(q, d){
+  var g=lang, card=el('div','card from-jimmy');
+  card.setAttribute('lang', g);
+  card.appendChild(el('p','who','손님 → 지미 ('+LANGS[g].ko+')'));
+  var s=el('p','src',q); s.setAttribute('lang',g); card.appendChild(s);
+  if(d.question_ko){ var sk=el('p','ko','물은 말: '+d.question_ko); sk.setAttribute('lang','ko'); card.appendChild(sk); }
+  var o=el('p','out',d.answer); o.setAttribute('lang',g); card.appendChild(o);
+  if(d.answer_ko){ var ok=el('p','ko','지미 답: '+d.answer_ko); ok.setAttribute('lang','ko'); card.appendChild(ok); }
+  if(d.owner) card.appendChild(el('p','owner','주인이 정할 일이라 상송하우스 방에 한국어로 전했습니다.'));
+  var acts=el('div','acts');
+  acts.appendChild(actBtn(ICON_SAY,'다시 듣기',function(){ unlockSpeech(); speak(d.answer, g); }));
+  acts.appendChild(actBtn(ICON_BIG,'크게 보기',function(){ openBig(d.answer, d.answer_ko||'', LANGS[g].self, g, false); }));
+  card.appendChild(acts);
+  pushCard(card);
+}
 
 function run(side, text){ // side: 'host'(한국어→손님) | 'guest'(손님→한국어)
   text=(text||'').trim(); if(!text||busy) return;
@@ -439,6 +486,8 @@ function applyLang(){
   sel.value=lang;
   $('guestT1').textContent=L.speak; $('guestT1').setAttribute('lang',lang);
   micGuest.querySelector('.t2').textContent='손님 말하기 · '+L.ko;
+  $('jimmyT1').textContent=L.ask; $('jimmyT1').setAttribute('lang',lang);
+  $('jimmyT2').textContent=L.askSub+' · 지미에게 묻기'; $('askName').textContent=L.ask;
   $('toName').textContent=L.ko; $('fromName').textContent=L.ko;
   renderPhrases();
 }
@@ -452,7 +501,7 @@ sel.addEventListener('change',function(){
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 var rec=null, recSide=null;
 function micLabel(side, on){
-  var b=side==='host'?micHost:micGuest;
+  var b=side==='host'?micHost:(side==='jimmy'?$('micJimmy'):micGuest);
   b.classList.toggle('on',on);
   b.setAttribute('aria-pressed',on?'true':'false');
 }
@@ -485,12 +534,14 @@ function listen(side){
     if(rec===r){ rec=null; recSide=null; }
     var t=(finalText||interim).trim();
     setStatus('');
-    if(t) run(side,t);
+    if(t){ if(side==='jimmy') ask(t); else run(side,t); }
   };
   try{ r.start(); }catch(e){ rec=null; micLabel(side,false); showNotice('잠시 뒤 다시 눌러 주세요.'); }
 }
 micHost.addEventListener('click',function(){ listen('host'); });
 micGuest.addEventListener('click',function(){ listen('guest'); });
+$('micJimmy').addEventListener('click',function(){ listen('jimmy'); });
+$('typeJimmy').addEventListener('click',function(){ unlockSpeech(); ask(txt.value); });
 $('typeHost').addEventListener('click',function(){ unlockSpeech(); run('host',txt.value); });
 $('typeGuest').addEventListener('click',function(){ unlockSpeech(); run('guest',txt.value); });
 if(!SR){ showNotice('이 브라우저는 말로 받아쓰기가 안 돼요. 아래 칸에 글로 써 주세요.'); clearTimeout(noticeTimer); }
