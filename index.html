@@ -564,7 +564,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <ol class="book-flow">
         <li><b>1</b><span>날짜·인원·연락처로 신청합니다.</span></li>
         <li><b>2</b><span>주인이 날짜를 확인하고 금액을 정해 <strong>페이앱 결제 문자</strong>를 보냅니다.</span></li>
-        <li><b>3</b><span>문자에서 예약금(30%)을 카드로 내면 예약이 확정됩니다. 잔금은 입실하는 날 냅니다.</span></li>
+        <li><b>3</b><span>문자에서 숙박 요금 전액을 카드로 한 번에 내면 예약이 확정됩니다. 28박 이상(한 달 살기)은 30%만 먼저 내고 나머지는 입실하는 날 냅니다.</span></li>
       </ol>
       <form class="bform" id="bkForm" novalidate>
         <h3>예약 신청</h3>
@@ -584,19 +584,20 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         <div class="b-act"><button class="btn btn-book" type="submit">신청하기</button><p class="b-msg" id="bkMsg" role="status" aria-live="polite"></p></div>
       </form>
       <div class="refund">
-        <h3>예약금 · 취소 환불 규정</h3>
-        <h4>예약금과 잔금</h4>
+        <h3>결제 · 취소 환불 규정</h3>
+        <h4>결제</h4>
         <ul>
-          <li>예약할 때 숙박 요금의 30%를 예약금으로 카드 결제합니다.</li>
-          <li>나머지 70%(잔금)는 입실하는 날 냅니다.</li>
+          <li>27박까지: 예약할 때 숙박 요금 전액을 카드로 한 번에 결제합니다.</li>
+          <li>28박 이상(한 달 살기): 예약할 때 30%를 예약금으로 카드 결제하고, 나머지 70%(잔금)는 입실하는 날 냅니다.</li>
         </ul>
         <h4>취소하면 (입실일 기준)</h4>
         <table>
-          <tr><th scope="row">60일 전까지 취소</th><td>예약금 100% 환불</td></tr>
-          <tr><th scope="row">59일 전 ~ 30일 전 취소</th><td>예약금 50% 환불</td></tr>
+          <tr><th scope="row">60일 전까지 취소</th><td>낸 금액 100% 환불</td></tr>
+          <tr><th scope="row">59일 전 ~ 30일 전 취소</th><td>낸 금액 50% 환불</td></tr>
           <tr><th scope="row">29일 전부터</th><td>환불 없음</td></tr>
         </table>
-        <p class="ex">예) 2박 = 첫 밤 23만 원 + 둘째 밤 20만 원 = 43만 원 → 예약금 12만 9천 원, 잔금 30만 1천 원. 입실 45일 전 취소 → 6만 4,500원 돌려받음 / 입실 20일 전 취소 → 돌려받지 못함.</p>
+        <p class="ex">예) 2박 = 첫 밤 23만 원 + 둘째 밤 20만 원 = 43만 원을 예약할 때 한 번에 결제. 입실 45일 전 취소 → 21만 5천 원 돌려받음 / 입실 20일 전 취소 → 돌려받지 못함.</p>
+        <p class="ex">예) 한 달 살기 280만 원 → 예약금 84만 원, 잔금 196만 원은 입실하는 날. 입실 45일 전 취소 → 42만 원 돌려받음.</p>
         <p class="ex">네이버 예약·에어비앤비 등 다른 곳으로 한 예약은 그곳에 적힌 규정을 따릅니다.</p>
       </div>
     </div>

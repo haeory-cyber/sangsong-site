@@ -566,7 +566,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <ol class="book-flow">
         <li><b>1</b><span>Send a request with your dates, number of guests and phone number.</span></li>
         <li><b>2</b><span>The host checks the dates, sets the price and sends you a <strong>PayApp payment text message</strong>.</span></li>
-        <li><b>3</b><span>Pay the deposit (30%) by card from that message to confirm. The balance is paid on check-in day.</span></li>
+        <li><b>3</b><span>Pay the full amount by card in one payment from that message to confirm. For stays of 28 nights or more (monthly stay), pay 30% first and the rest on check-in day.</span></li>
       </ol>
       <form class="bform" id="bkForm" novalidate>
         <h3>Booking request</h3>
@@ -586,19 +586,20 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         <div class="b-act"><button class="btn btn-book" type="submit">Send request</button><p class="b-msg" id="bkMsg" role="status" aria-live="polite"></p></div>
       </form>
       <div class="refund">
-        <h3>Deposit &amp; cancellation policy</h3>
-        <h4>Deposit and balance</h4>
+        <h3>Payment &amp; cancellation policy</h3>
+        <h4>Payment</h4>
         <ul>
-          <li>When you book, 30% of the stay is paid by card as a deposit.</li>
-          <li>The remaining 70% (balance) is paid on check-in day.</li>
+          <li>Up to 27 nights: the full amount is paid by card in one payment when you book.</li>
+          <li>28 nights or more (monthly stay): 30% is paid by card as a deposit when you book, and the remaining 70% (balance) on check-in day.</li>
         </ul>
         <h4>If you cancel (counted from check-in day)</h4>
         <table>
-          <tr><th scope="row">60 or more days before</th><td>100% of deposit refunded</td></tr>
-          <tr><th scope="row">59 to 30 days before</th><td>50% of deposit refunded</td></tr>
+          <tr><th scope="row">60 or more days before</th><td>100% of the amount paid refunded</td></tr>
+          <tr><th scope="row">59 to 30 days before</th><td>50% of the amount paid refunded</td></tr>
           <tr><th scope="row">29 days before or later</th><td>No refund</td></tr>
         </table>
-        <p class="ex">Example: 2 nights = ₩230,000 + ₩200,000 = ₩430,000 → deposit ₩129,000, balance ₩301,000. Cancel 45 days before → ₩64,500 back / cancel 20 days before → no refund.</p>
+        <p class="ex">Example: 2 nights = ₩230,000 + ₩200,000 = ₩430,000, paid in full when you book. Cancel 45 days before → ₩215,000 back / cancel 20 days before → no refund.</p>
+        <p class="ex">Example: monthly stay ₩2,800,000 → deposit ₩840,000, balance ₩1,960,000 on check-in day. Cancel 45 days before → ₩420,000 back.</p>
         <p class="ex">Bookings made elsewhere (Naver Booking, Airbnb, etc.) follow the policy shown there.</p>
       </div>
     </div>
