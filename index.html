@@ -152,6 +152,18 @@ section[id]{scroll-margin-top:64px}
 .dpick{margin:18px auto 0;max-width:400px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dpick label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--basalt-2)}
 .dpick input{font:inherit;font-size:16px;padding:10px;border:1px solid #d8d5cc;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.tcal{margin:18px auto 0;max-width:400px;background:#fff;border:1px solid #d8d5cc;border-radius:var(--radius);padding:12px 10px 10px;user-select:none;-webkit-user-select:none}
+.tcal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:17px}
+.tcal-h button{font:inherit;font-size:22px;line-height:1;width:44px;height:40px;border:1px solid #d8d5cc;border-radius:10px;background:#fff;color:var(--basalt-2);cursor:pointer}
+.tcal-h button:disabled{opacity:.3}
+.tcal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.tcal-g .w{font-size:12px;color:var(--stone);padding:4px 0}
+.tcal-g button{font:inherit;font-size:16px;height:44px;border:0;border-radius:8px;background:none;color:var(--basalt-2);cursor:pointer;padding:0}
+.tcal-g button:disabled{color:#c9c6be;cursor:default}
+.tcal-g button.in-r{background:#e3ecdf}
+.tcal-g button.ci,.tcal-g button.co{background:var(--olive,#4b5e3a);color:#fff;font-weight:700}
+.tcal-sum{margin-top:10px;text-align:center;font-size:15px;color:var(--basalt-2);font-weight:600;min-height:1.4em}
+.dpick{display:none}
 .dpick-msg{margin-top:8px;text-align:center;font-size:14px;color:var(--basalt-2);min-height:1.4em}
 .onda-cal{margin:40px auto 0;max-width:820px}
 .onda-cal h3{font-size:20px;text-align:center}
@@ -636,8 +648,9 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
           <iframe src="https://m.booking.naver.com/booking/3/bizes/1431474/items/6817346?theme=place&amp;tab=book&amp;lang=ko&amp;area=ple" title="상송하우스 네이버 예약 달력" loading="lazy" scrolling="no"></iframe>
         </div>
       </div>
-      <p class="cal-note">위 달력에서 빈 날을 보고, 아래에 입실일과 퇴실일을 넣어 주세요. 버튼을 누르면 그 날짜가 골라진 채로 예약 화면이 열립니다.</p>
+      <p class="cal-note">위 달력에서 빈 날을 보고, 아래 달력에서 입실하는 날과 퇴실하는 날을 차례로 눌러 주세요. 버튼을 누르면 그 날짜가 골라진 채로 예약 화면이 열립니다.</p>
       <div class="dpick"><label>입실일<input type="date" id="dIn"></label><label>퇴실일<input type="date" id="dOut"></label></div>
+      <div class="tcal" id="tCal" role="group" aria-label="날짜 고르기"></div>
       <p class="dpick-msg" id="dMsg" aria-live="polite"></p>
       <p class="cal-cta"><a class="btn btn-book" href="https://m.booking.naver.com/booking/3/bizes/1431474/items/6817346?theme=place&amp;tab=book&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" data-book id="dGo">이 날짜로 예약하기</a></p>
       <div class="onda-cal">
@@ -939,8 +952,38 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       }else{go.href=base;m.textContent=''}
     }
     a.addEventListener('change',upd);b.addEventListener('change',upd);upd();
+
+    // 누르는 달력(이송 님 msg 28043 「날짜가 안 들어가」): 폰 기본 날짜 칸 대신, 입실일·퇴실일을 손가락으로 차례로 누른다.
+    var tc=document.getElementById('tCal'),W=["일","월","화","수","목","금","토"],mo=new Date(t.getFullYear(),t.getMonth(),1),M0=mo.getTime(),MX=new Date(t.getFullYear(),t.getMonth()+12,1).getTime();function fm(v){var d=new Date(v+"T00:00:00");return (d.getMonth()+1)+"월 "+d.getDate()+"일("+W[d.getDay()]+")"}
+    var sm=document.createElement('p');sm.className='tcal-sum';
+    function draw(){
+      var h='<div class="tcal-h"><button type="button" data-n="-1" aria-label="prev"'+(mo.getTime()<=M0?' disabled':'')+'>‹</button><span>'+mo.getFullYear()+'년 '+(mo.getMonth()+1)+'월'+'</span><button type="button" data-n="1" aria-label="next"'+(mo.getTime()>=MX?' disabled':'')+'>›</button></div><div class="tcal-g">';
+      for(var i=0;i<7;i++)h+='<span class="w">'+W[i]+'</span>';
+      for(i=0;i<mo.getDay();i++)h+='<span></span>';
+      var y=mo.getFullYear(),mm=mo.getMonth(),last=new Date(y,mm+1,0).getDate(),td=d2s(t);
+      for(var d=1;d<=last;d++){var v=d2s(new Date(y,mm,d)),c='';
+        if(v===a.value)c='ci';else if(v===b.value)c='co';else if(a.value&&b.value&&v>a.value&&v<b.value)c='in-r';
+        h+='<button type="button" data-d="'+v+'" class="'+c+'"'+(v<td?' disabled':'')+'>'+d+'</button>'}
+      tc.innerHTML=h+'</div>';tc.appendChild(sm);
+      sm.textContent=a.value&&b.value&&b.value>a.value?'입실 '+fm(a.value)+' → 퇴실 '+fm(b.value):(a.value?'입실 '+fm(a.value)+' — 이제 퇴실하는 날을 눌러 주세요':'');
+    }
+    tc.addEventListener('click',function(e){var x=e.target.closest('button');if(!x||x.disabled)return;
+      if(x.dataset.n){mo=new Date(mo.getFullYear(),mo.getMonth()+(+x.dataset.n),1);draw();return}
+      var v=x.dataset.d;
+      if(!a.value||(a.value&&b.value&&tc.dataset.s==='2')||v<=a.value){a.value=v;b.value='';tc.dataset.s='1'}
+      else{b.value=v;tc.dataset.s='2'}
+      upd2();draw();
+      if(tc.dataset.s==='2')go.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    function upd2(){
+      if(a.value&&b.value&&b.value>a.value){var k=Math.round((new Date(b.value)-new Date(a.value))/864e5);
+        go.href=base+'&startDateTime='+encodeURIComponent(a.value+'T15:00:00+09:00')+'&endDateTime='+encodeURIComponent(b.value+'T11:00:00+09:00');
+        m.textContent=L?(k+(k>1?' nights':' night')+' selected. Tap the button to book with these dates.'):(k+'박을 골랐습니다. 아래 버튼을 누르면 이 날짜로 예약 화면이 열립니다.');
+      }else{go.href=base;m.textContent=a.value?'':'아래 달력에서 입실하는 날을 먼저 누르고, 이어서 퇴실하는 날을 눌러 주세요.'}
+    }
+    a.value='';b.value='';upd2();draw();
     // 예약하기 버튼 어디를 눌러도 날짜 칸으로(이송 님 msg 28032): 날짜를 넣었으면 그 날짜로 바로 열고, 안 넣었으면 입실일 칸으로 데려간다.
-    function toPick(){var dp=document.querySelector('.dpick');dp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{a.focus();if(a.showPicker)a.showPicker()}catch(e){}},500);m.textContent='입실일과 퇴실일을 먼저 넣어 주세요. 그다음 아래 버튼을 누르면 그 날짜로 예약 화면이 열립니다.'}
+    function toPick(){tc.scrollIntoView({behavior:'smooth',block:'center'});m.textContent='아래 달력에서 입실하는 날을 먼저 누르고, 이어서 퇴실하는 날을 눌러 주세요.'}
     [].forEach.call(document.querySelectorAll('a[data-book]'),function(el){
       if(el===go)return;
       el.addEventListener('click',function(e){
