@@ -144,6 +144,8 @@ section[id]{scroll-margin-top:64px}
 .cal-box{margin:28px auto 0;width:100%;max-width:400px;overflow:hidden}
 .cal-clip{position:relative;width:400px;height:540px;overflow:hidden;border:1px solid #e4e2dc;border-radius:var(--radius);background:#fff;transform-origin:top left}
 .cal-clip iframe{position:absolute;left:0;top:-663px;width:400px;height:1500px;border:0}
+.cal-clip iframe{pointer-events:none}
+.cal-clip{cursor:pointer}
 .cal-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--stone);font-size:14px}
 .cal-note{margin-top:14px;font-size:14px;color:var(--stone);text-align:center}
 .cal-cta{margin-top:16px;text-align:center}
@@ -937,6 +939,17 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       }else{go.href=base;m.textContent=''}
     }
     a.addEventListener('change',upd);b.addEventListener('change',upd);upd();
+    // 예약하기 버튼 어디를 눌러도 날짜 칸으로(이송 님 msg 28032): 날짜를 넣었으면 그 날짜로 바로 열고, 안 넣었으면 입실일 칸으로 데려간다.
+    function toPick(){var dp=document.querySelector('.dpick');dp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{a.focus();if(a.showPicker)a.showPicker()}catch(e){}},500);m.textContent='입실일과 퇴실일을 먼저 넣어 주세요. 그다음 아래 버튼을 누르면 그 날짜로 예약 화면이 열립니다.'}
+    [].forEach.call(document.querySelectorAll('a[data-book]'),function(el){
+      if(el===go)return;
+      el.addEventListener('click',function(e){
+        if(a.value&&b.value&&b.value>a.value){el.href=go.href;return}
+        e.preventDefault();toPick();
+      });
+    });
+    go.addEventListener('click',function(e){if(!(a.value&&b.value&&b.value>a.value)){e.preventDefault();toPick()}});
+    var cc2=document.getElementById('calClip');if(cc2)cc2.addEventListener('click',toPick);
   })();
 
   // copy address
