@@ -149,6 +149,10 @@ section[id]{scroll-margin-top:64px}
 .cal-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--stone);font-size:14px}
 .cal-note{margin-top:14px;font-size:14px;color:var(--stone);text-align:center}
 .cal-cta{margin-top:16px;text-align:center}
+.onda-cal{margin:40px auto 0;max-width:820px}
+.onda-cal h3{font-size:20px;text-align:center}
+.onda-frame{margin-top:16px;width:100%;height:760px;border:1px solid #e4e2dc;border-radius:var(--radius);background:#fff;overflow:hidden}
+.onda-frame iframe{width:100%;height:100%;border:0}
 
 /* ---------- intro ---------- */
 .intro-grid{display:grid;gap:32px;align-items:center}
@@ -613,6 +617,12 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       </div>
       <p class="cal-note">If the calendar doesn’t load, or once you’ve picked your dates, open Naver Booking with the button below.</p>
       <p class="cal-cta"><a class="btn btn-book" href="https://m.booking.naver.com/booking/3/bizes/1431474/items/6817346?theme=place&amp;tab=book&amp;lang=en&amp;area=ple" target="_blank" rel="noopener" data-book>Pick dates and book</a></p>
+      <div class="onda-cal">
+        <h3>Live booking (ONDA)</h3>
+        <p class="cal-note">This is our ONDA booking calendar (in Korean). 「완」 means booked and 「가」 means open. Tap 「예약하기」 (Book) to book here directly.</p>
+        <div class="onda-frame"><iframe src="https://booking.pension.onda.me/139893/calendar" title="Sangsong House ONDA live booking calendar" loading="lazy"></iframe></div>
+        <p class="cal-cta"><a class="btn btn-book" href="https://booking.pension.onda.me/139893/calendar/book" target="_blank" rel="noopener">Open ONDA booking in a new tab</a></p>
+      </div>
     </div>
   </section>
 
