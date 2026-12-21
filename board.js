@@ -16,7 +16,7 @@ const BOOKING_OPEN=true;
       phPart:'장 올렸습니다. 올리지 못한 사진: ',badImg:'이 사진은 열 수 없습니다(다른 형식으로 저장해 주세요)',
       view:'크게 보기: ',photoOf:'님이 올린 사진',
       bkNeed:'입실일·퇴실일·인원·이름·휴대폰을 모두 적어 주세요.',bkPast:'입실일은 오늘 이후로 골라 주세요.',
-      bkMin:'최소 2박부터 신청할 수 있습니다.',bkPhone:'휴대폰 번호를 숫자 10~11자리로 적어 주세요.',
+      bkMin:'퇴실일은 입실일 다음 날 이후로 골라 주세요.',bkPhone:'휴대폰 번호를 숫자 10~11자리로 적어 주세요.',
       bkOk:'신청이 접수되었습니다. 주인이 날짜를 확인하고 결제 문자를 보내 드립니다.',bkNav:'예약 신청',sending:'보내는 중…'},
     en:{neterr:'Connection problem. Please try again in a moment.',more:'Show more',loading:'Loading…',
       gbEmpty:'No entries yet. Be the first to leave a note.',gbLeft:'Characters left: ',gbOk:'Thank you for your note.',
@@ -26,7 +26,7 @@ const BOOKING_OPEN=true;
       phPart:' uploaded. Not uploaded: ',badImg:'this photo could not be opened (please save it in another format)',
       view:'View larger: ',photoOf:'Photo by ',
       bkNeed:'Please fill in check-in, check-out, guests, name and phone.',bkPast:'Check-in must be today or later.',
-      bkMin:'Minimum stay is 2 nights.',bkPhone:'Please enter a 10-11 digit phone number.',
+      bkMin:'Check-out must be at least one day after check-in.',bkPhone:'Please enter a 10-11 digit phone number.',
       bkOk:'Your request has been received. The host will check the dates and send you a payment text message.',bkNav:'Book',sending:'Sending…'}
   }[L];
 
@@ -214,7 +214,7 @@ const BOOKING_OPEN=true;
       var f=form.elements,g=parseInt(f.guests.value,10),phone=f.phone.value.replace(/[\s\-+().]/g,'');
       if(!f.checkin.value||!f.checkout.value||!g||!f.name.value.trim()||!phone){msg(out,T.bkNeed,'err');return}
       if(f.checkin.value<today){msg(out,T.bkPast,'err');return}
-      if((Date.parse(f.checkout.value)-Date.parse(f.checkin.value))/864e5<2){msg(out,T.bkMin,'err');return}
+      if((Date.parse(f.checkout.value)-Date.parse(f.checkin.value))/864e5<1){msg(out,T.bkMin,'err');return}
       if(!/^[0-9]{10,11}$/.test(phone)){msg(out,T.bkPhone,'err');f.phone.focus();return}
       btn.disabled=true;msg(out,T.sending);
       api('/booking',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
