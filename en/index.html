@@ -162,6 +162,8 @@ section[id]{scroll-margin-top:64px}
 .tcal-g .w{font-size:12px;color:var(--stone);padding:4px 0}
 .tcal-g button{font:inherit;font-size:16px;height:44px;border:0;border-radius:8px;background:none;color:var(--basalt-2);cursor:pointer;padding:0}
 .tcal-g button:disabled{color:#c9c6be;cursor:default}
+.tcal-g button.bz{color:#b9b5ab;text-decoration:line-through;background:#f1efe9}
+.tcal-leg{margin:6px 0 0;font-size:13px;color:var(--stone);text-align:center}
 .tcal-g button.in-r{background:#e3ecdf}
 .tcal-g button.ci,.tcal-g button.co{background:var(--olive,#4b5e3a);color:#fff;font-weight:700}
 .tcal-sum{margin-top:10px;text-align:center;font-size:15px;color:var(--basalt-2);font-weight:600;min-height:1.4em}
@@ -961,14 +963,15 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       var y=mo.getFullYear(),mm=mo.getMonth(),last=new Date(y,mm+1,0).getDate(),td=d2s(t);
       for(var d=1;d<=last;d++){var v=d2s(new Date(y,mm,d)),c='';
         if(v===a.value)c='ci';else if(v===b.value)c='co';else if(a.value&&b.value&&v>a.value&&v<b.value)c='in-r';
-        h+='<button type="button" data-d="'+v+'" class="'+c+'"'+(v<td?' disabled':'')+'>'+d+'</button>'}
-      tc.innerHTML=h+'</div>';tc.appendChild(sm);
+        var co=a.value&&tc.dataset.s==='1'&&v>a.value&&!gap(a.value,v),off=v<td||(BZ[v]&&!co);if(BZ[v]&&!co)c+=' bz';
+        h+='<button type="button" data-d="'+v+'" class="'+c+'"'+(off?' disabled':'')+'>'+d+'</button>'}
+      tc.innerHTML=h+'</div><p class="tcal-leg">Crossed-out days are already booked.</p>';tc.appendChild(sm);
       sm.textContent=a.value&&b.value&&b.value>a.value?'Check-in '+fm(a.value)+' → Check-out '+fm(b.value):(a.value?'Check-in '+fm(a.value)+' — now tap your check-out day':'');
     }
     tc.addEventListener('click',function(e){var x=e.target.closest('button');if(!x||x.disabled)return;
       if(x.dataset.n){mo=new Date(mo.getFullYear(),mo.getMonth()+(+x.dataset.n),1);draw();return}
       var v=x.dataset.d;
-      if(!a.value||(a.value&&b.value&&tc.dataset.s==='2')||v<=a.value){a.value=v;b.value='';tc.dataset.s='1'}
+      if(!a.value||(a.value&&b.value&&tc.dataset.s==='2')||v<=a.value||gap(a.value,v)){a.value=v;b.value='';tc.dataset.s='1'}
       else{b.value=v;tc.dataset.s='2'}
       upd2();draw();
       if(tc.dataset.s==='2')go.scrollIntoView({behavior:'smooth',block:'center'});
@@ -979,7 +982,10 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
         m.textContent=L?(k+(k>1?' nights':' night')+' selected. Tap the button to book with these dates.'):(k+'박을 골랐습니다. 아래 버튼을 누르면 이 날짜로 예약 화면이 열립니다.');
       }else{go.href=base;m.textContent=a.value?'':'Tap your check-in day on the calendar below, then your check-out day.'}
     }
+    var BZ={};function gap(x,y){var d=new Date(x+'T00:00:00');for(var k=0;k<400;k++){var s=d2s(d);if(s>=y)return false;if(BZ[s])return true;d.setDate(d.getDate()+1)}return false}
     a.value='';b.value='';upd2();draw();
+    // 찬 날(이송 님 msg 28183 「에어비앤비 예약이 하나도 안 막혀 있어」): 네이버·에어비앤비·온다 예약 밤을 지미가 3분마다 날짜만 올린다
+    fetch('https://tnivhcpjrhkmekcfqgdn.supabase.co/storage/v1/object/public/sangsong-cal/busy.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.nights)return;j.nights.forEach(function(n){BZ[n]=1});draw()}).catch(function(){});
     // 예약하기 버튼 어디를 눌러도 날짜 칸으로(이송 님 msg 28032): 날짜를 넣었으면 그 날짜로 바로 열고, 안 넣었으면 입실일 칸으로 데려간다.
     function toPick(){tc.scrollIntoView({behavior:'smooth',block:'center'});m.textContent='Tap your check-in day on the calendar below, then your check-out day.'}
     [].forEach.call(document.querySelectorAll('a[data-book]'),function(el){
