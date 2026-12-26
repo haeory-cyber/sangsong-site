@@ -215,6 +215,10 @@ section[id]{scroll-margin-top:64px}
 .grid .wide,.grid .w2{grid-column:span 2;aspect-ratio:16/9}
 @media (min-width:768px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}.grid .wide{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}.grid .w2{aspect-ratio:8/3}}
 
+.seavid{margin:0 0 8px}
+.seavid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:var(--basalt)}
+.seavid figcaption{margin-top:8px;font-size:14px;color:var(--stone)}
+
 /* ---------- info ---------- */
 .info{background:var(--basalt);color:#ecebe6}
 .info .eyebrow{color:#a9c290}
@@ -517,6 +521,10 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       </div>
       <div class="gal-group" id="sea">
         <h3>Geumneung · Hyeopjae beach <span class="n">17</span></h3>
+        <figure class="seavid">
+          <video controls playsinline preload="none" poster="/images/sea-geumneung-winter.jpg" width="1280" height="720" aria-label="Geumneung Beach in winter, on a day of high waves. A 46-second video by our host, December 2026. With sound."><source src="/images/sea-geumneung-winter.mp4" type="video/mp4"></video>
+          <figcaption>Geumneung Beach in winter, on a day of high waves. A 46-second video by our host, December 2026. With sound.</figcaption>
+        </figure>
         <div class="grid">
           <button class="wide" type="button"><img src="/images/sea-sunset-friends.jpg" alt="Four friends standing in the sea at sunset" width="1280" height="720" loading="lazy"></button>
           <button type="button"><img src="/images/sea-rocks.jpg" alt="Basalt rocks and Biyangdo island on a clear day" width="1280" height="960" loading="lazy"></button>
