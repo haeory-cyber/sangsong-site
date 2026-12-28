@@ -573,7 +573,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
             <li><span>10–18 nights</span><b>₩150,000 / night</b></li>
             <li><span>19 nights – 1 month</span><b>₩2,800,000</b></li>
           </ul>
-          <p>For stays longer than a week, electricity and gas are charged separately. Some peak-season dates are priced differently, so please check the rate for your dates on the booking page. The multi-night rates above apply on Naver Booking; the live booking page (ONDA) adds up the one-night rate for each date. One-night stays are welcome, and each guest over 4 adds ₩15,000. The room is not cleaned during your stay, even for consecutive nights.</p>
+          <p>For stays longer than a week, electricity and gas are charged separately. Some peak-season dates are priced differently, so please check the rate for your dates on the booking page. When you pick your dates on this site, both the live booking page (ONDA) and Naver Booking take ₩30,000 off each night from the second night. One-night stays are welcome, and each guest over 4 adds ₩15,000. The room is not cleaned during your stay, even for consecutive nights.</p>
         </div>
         <div class="card">
           <h3>Check-in · Check-out</h3>
@@ -668,11 +668,11 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
       <div class="tcal" id="tCal" role="group" aria-label="Pick dates"></div>
       <p class="dpick-msg" id="dMsg" aria-live="polite"></p>
       <p class="cal-cta"><a class="btn btn-book" href="https://booking.pension.onda.me/139893/calendar/book" target="_blank" rel="noopener" data-book id="dGo">Book these dates</a></p>
-      <p class="cal-note">For multi-night rates or Naver Pay, please use Naver Booking. The live booking page (ONDA) adds up the one-night rate for each date.</p>
+      <p class="cal-note">For 2 nights or more, it opens with ₩30,000 off each night from the second night. To pay with Naver Pay, please use Naver Booking.</p>
       <p class="cal-cta"><a class="btn btn-line" href="https://m.booking.naver.com/booking/3/bizes/1431474/items/6817346?theme=place&amp;tab=book&amp;lang=en&amp;area=ple" target="_blank" rel="noopener" data-naver>Book on Naver</a></p>
       <div class="onda-cal">
         <h3>Live booking calendar (ONDA)</h3>
-        <p class="cal-note">This calendar is in Korean. 예약완료 or 「완」 means booked, 「가」 means open, and 「예약하기」 is the Book button.</p>
+        <p class="cal-note">This calendar is in Korean. 예약완료 or 「완」 means booked, 「가」 means open, and 「예약하기」 is the Book button. If you book directly in this calendar, enter coupon code STAY plus your number of nights for the multi-night discount (STAY3 for 3 nights, up to STAY7).</p>
         <div class="onda-frame"><iframe src="https://booking.pension.onda.me/139893/calendar" title="Sangsong House ONDA live booking calendar" loading="lazy"></iframe></div>
         <p class="cal-cta"><a class="btn btn-line" href="https://booking.pension.onda.me/139893/calendar/book" target="_blank" rel="noopener">Open the booking page</a></p>
       </div>
@@ -915,7 +915,7 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <p class="p"><b>₩230,000 / night</b>Multi-night rates: Naver Booking</p>
+  <p class="p"><b>₩230,000 / night</b>Multi-night discount from 2 nights</p>
   <a class="btn btn-book" href="https://booking.pension.onda.me/139893/calendar/book" target="_blank" rel="noopener" tabindex="-1" data-book>Book</a>
 </div>
 
@@ -956,9 +956,11 @@ footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
     function d2s(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
     var t=new Date();a.min=d2s(t);b.min=d2s(new Date(t.getTime()+864e5));
     var nv=[].slice.call(document.querySelectorAll('a[data-naver]')),nb=nv.length?nv[0].getAttribute('href'):'';
+    // 연박 할인: 온다 예약창 전용 쿠폰 STAY2~STAY7(둘째 밤부터 3만 원씩, 네이버와 같은 값)을 박수에 맞춰 붙인다(후니님 msg 31182). 온다 쿠폰의 최소 박수 칸이 7박까지라 그 위는 STAY7.
+    function cpn(x,y){var k=Math.round((new Date(y)-new Date(x))/864e5);return k>1?'&coupon=STAY'+Math.min(k,7):''}
     function links(){
       var ok=a.value&&b.value&&b.value>a.value;
-      go.href=ok?base+'?checkin='+a.value+'&checkout='+b.value+'&rids=1576543&entry=calendar':base;
+      go.href=ok?base+'?checkin='+a.value+'&checkout='+b.value+'&rids=1576543&entry=calendar'+cpn(a.value,b.value):base;
       nv.forEach(function(x){x.href=ok?nb+'&startDateTime='+encodeURIComponent(a.value+'T15:00:00+09:00')+'&endDateTime='+encodeURIComponent(b.value+'T11:00:00+09:00'):nb});
     }
     function upd(){
